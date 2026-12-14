@@ -1,0 +1,183 @@
+{
+ "app": "RinkBoard",
+ "version": 1,
+ "units": "feet: x from end boards (0) to far end boards (200); y from centre (-42.5 to 42.5)",
+ "name": "Two Net Game (4 vs 2)",
+ "rink": "zone",
+ "notes": "Two nets on the goal line. The zone is split in half (cones down the middle). Each side has 4 attackers from one team and 2 defenders from the other team. Players cannot cross to the other side.\nWhen the defenders win the puck, they pass across to their own 4 attackers on the other side, who go on offense. After a goal, the puck goes to the other side.\n(Attackers skate or move the puck right away. Defenders: one on the puck, one in front of the net, sticks in the passing lanes.)",
+ "objs": [
+  {
+   "t": "net",
+   "x": 11,
+   "y": 15,
+   "dir": "right"
+  },
+  {
+   "t": "goalie",
+   "x": 13.6,
+   "y": 15,
+   "c": "#111111"
+  },
+  {
+   "t": "net",
+   "x": 11,
+   "y": -15,
+   "dir": "right"
+  },
+  {
+   "t": "goalie",
+   "x": 13.6,
+   "y": -15,
+   "c": "#111111"
+  },
+  {
+   "t": "player",
+   "x": 28,
+   "y": 36,
+   "label": "F",
+   "c": "#f47c20"
+  },
+  {
+   "t": "player",
+   "x": 52,
+   "y": 30,
+   "label": "F",
+   "c": "#f47c20"
+  },
+  {
+   "t": "player",
+   "x": 62,
+   "y": 12,
+   "label": "F",
+   "c": "#f47c20"
+  },
+  {
+   "t": "player",
+   "x": 40,
+   "y": 9,
+   "label": "F",
+   "c": "#f47c20"
+  },
+  {
+   "t": "player",
+   "x": 22,
+   "y": 25,
+   "label": "D",
+   "c": "#111111"
+  },
+  {
+   "t": "player",
+   "x": 24,
+   "y": 8,
+   "label": "D",
+   "c": "#111111"
+  },
+  {
+   "t": "player",
+   "x": 28,
+   "y": -36,
+   "label": "F",
+   "c": "#111111"
+  },
+  {
+   "t": "player",
+   "x": 52,
+   "y": -30,
+   "label": "F",
+   "c": "#111111"
+  },
+  {
+   "t": "player",
+   "x": 62,
+   "y": -12,
+   "label": "F",
+   "c": "#111111"
+  },
+  {
+   "t": "player",
+   "x": 40,
+   "y": -9,
+   "label": "F",
+   "c": "#111111"
+  },
+  {
+   "t": "player",
+   "x": 22,
+   "y": -25,
+   "label": "D",
+   "c": "#f47c20"
+  },
+  {
+   "t": "player",
+   "x": 24,
+   "y": -8,
+   "label": "D",
+   "c": "#f47c20"
+  },
+  {
+   "t": "pass",
+   "c": "#f47c20",
+   "pts": [
+    {
+     "x": 25.5,
+     "y": -9.5
+    },
+    {
+     "x": 37,
+     "y": 9
+    },
+    {
+     "x": 50,
+     "y": 27.5
+    }
+   ]
+  },
+  {
+   "t": "carry",
+   "c": "#f47c20",
+   "pts": [
+    {
+     "x": 62,
+     "y": 10
+    },
+    {
+     "x": 48,
+     "y": 13
+    },
+    {
+     "x": 30,
+     "y": 16
+    },
+    {
+     "x": 18,
+     "y": 15
+    }
+   ]
+  },
+  {
+   "t": "cone",
+   "x": 20,
+   "y": 0
+  },
+  {
+   "t": "cone",
+   "x": 32,
+   "y": 0
+  },
+  {
+   "t": "cone",
+   "x": 44,
+   "y": 0
+  },
+  {
+   "t": "cone",
+   "x": 56,
+   "y": 0
+  },
+  {
+   "t": "cone",
+   "x": 68,
+   "y": 0
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+{
+ "app": "RinkBoard",
+ "version": 1,
+ "drills": [
+  {
+   "file": "drills/halfway-around-the-world-two-nets.json",
+   "name": "Halfway Around the World Puck Race (Two Nets)",
+   "rink": "zone",
+   "tags": [
+    "skating",
+    "crossovers",
+    "puck race",
+    "3 on 3"
+   ]
+  },
+  {
+   "file": "drills/d-pass-and-point-shot.json",
+   "name": "D Pass and Point Shot",
+   "rink": "quarter",
+   "tags": [
+    "passing",
+    "shooting",
+    "D"
+   ]
+  },
+  {
+   "file": "drills/two-net-game-4v2.json",
+   "name": "Two Net Game (4 vs 2)",
+   "rink": "zone",
+   "tags": [
+    "small game",
+    "transition",
+    "passing"
+   ]
+  },
+  {
+   "file": "drills/5-puck-shootout.json",
+   "name": "5 Puck Shootout",
+   "rink": "zone",
+   "tags": [
+    "shooting",
+    "game",
+    "fun"
+   ]
+  }
+ ]
+}

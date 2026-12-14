@@ -1,0 +1,212 @@
+{
+ "app": "RinkBoard",
+ "version": 1,
+ "units": "feet: x from end boards (0) to far end boards (200); y from centre (-42.5 to 42.5)",
+ "name": "5 Puck Shootout",
+ "rink": "zone",
+ "notes": "Both nets on the goal line. Two teams line up at the blue line with 5 pucks on the blue line for each team. On the whistle, one player from each team takes a puck and goes in for a shootout chance on their team's net.\nIf they score, the next player on their team goes. If they don't score, they go get their own puck and bring it back so the next player can shoot it. The first team to score 5 goals wins. (Also called the 10 Puck Shootout.)",
+ "objs": [
+  {
+   "t": "net",
+   "x": 11,
+   "y": 16,
+   "dir": "right"
+  },
+  {
+   "t": "goalie",
+   "x": 13.6,
+   "y": 16,
+   "c": "#111111"
+  },
+  {
+   "t": "net",
+   "x": 11,
+   "y": -16,
+   "dir": "right"
+  },
+  {
+   "t": "goalie",
+   "x": 13.6,
+   "y": -16,
+   "c": "#111111"
+  },
+  {
+   "t": "player",
+   "x": 80.0,
+   "y": 8,
+   "label": "F",
+   "c": "#111111"
+  },
+  {
+   "t": "player",
+   "x": 84.4,
+   "y": 13,
+   "label": "F",
+   "c": "#111111"
+  },
+  {
+   "t": "player",
+   "x": 80.0,
+   "y": 18,
+   "label": "F",
+   "c": "#111111"
+  },
+  {
+   "t": "player",
+   "x": 84.4,
+   "y": 23,
+   "label": "F",
+   "c": "#111111"
+  },
+  {
+   "t": "player",
+   "x": 80.0,
+   "y": 28,
+   "label": "F",
+   "c": "#111111"
+  },
+  {
+   "t": "player",
+   "x": 84.4,
+   "y": 33,
+   "label": "F",
+   "c": "#111111"
+  },
+  {
+   "t": "puck",
+   "x": 72,
+   "y": 10
+  },
+  {
+   "t": "puck",
+   "x": 72,
+   "y": 16
+  },
+  {
+   "t": "puck",
+   "x": 72,
+   "y": 22
+  },
+  {
+   "t": "puck",
+   "x": 72,
+   "y": 28
+  },
+  {
+   "t": "puck",
+   "x": 72,
+   "y": 34
+  },
+  {
+   "t": "player",
+   "x": 80.0,
+   "y": -8,
+   "label": "F",
+   "c": "#f47c20"
+  },
+  {
+   "t": "player",
+   "x": 84.4,
+   "y": -13,
+   "label": "F",
+   "c": "#f47c20"
+  },
+  {
+   "t": "player",
+   "x": 80.0,
+   "y": -18,
+   "label": "F",
+   "c": "#f47c20"
+  },
+  {
+   "t": "player",
+   "x": 84.4,
+   "y": -23,
+   "label": "F",
+   "c": "#f47c20"
+  },
+  {
+   "t": "player",
+   "x": 80.0,
+   "y": -28,
+   "label": "F",
+   "c": "#f47c20"
+  },
+  {
+   "t": "player",
+   "x": 84.4,
+   "y": -33,
+   "label": "F",
+   "c": "#f47c20"
+  },
+  {
+   "t": "puck",
+   "x": 72,
+   "y": -10
+  },
+  {
+   "t": "puck",
+   "x": 72,
+   "y": -16
+  },
+  {
+   "t": "puck",
+   "x": 72,
+   "y": -22
+  },
+  {
+   "t": "puck",
+   "x": 72,
+   "y": -28
+  },
+  {
+   "t": "puck",
+   "x": 72,
+   "y": -34
+  },
+  {
+   "t": "carry",
+   "c": "#111111",
+   "pts": [
+    {
+     "x": 70,
+     "y": 10
+    },
+    {
+     "x": 50,
+     "y": 14
+    },
+    {
+     "x": 30,
+     "y": 15.5
+    },
+    {
+     "x": 16.5,
+     "y": 16
+    }
+   ]
+  },
+  {
+   "t": "carry",
+   "c": "#f47c20",
+   "pts": [
+    {
+     "x": 70,
+     "y": -10
+    },
+    {
+     "x": 50,
+     "y": -14
+    },
+    {
+     "x": 30,
+     "y": -15.5
+    },
+    {
+     "x": 16.5,
+     "y": -16
+    }
+   ]
+  }
+ ]
+}

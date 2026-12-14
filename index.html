@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RinkBoard</title>
+<meta name="description" content="RinkBoard: draw hockey drills on quarter, half or full ice, browse a drill library, and build practice plans you can export as PDF.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef2f5,#11161b);--ink:light-dark(#121a22,#e9eef2);--panel:light-dark(#ffffff,#1b232b);--line:light-dark(#d3dbe2,#2d3942);--accent:#f47c20;--muted:light-dark(#5b6873,#9aa7b1)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:10px 14px;background:#121a22;color:#fff}
+header h1{font:700 26px/1.05 "Barlow Semi Condensed",sans-serif;margin:0}
+header h1 span{color:var(--accent)}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav button{height:40px;padding:0 14px;border-radius:8px;border:0;background:transparent;color:#c9d3db;font-weight:600;cursor:pointer}
+nav button[aria-selected=true]{background:#2a3642;color:#fff}
+#planCount{display:inline-block;min-width:20px;padding:0 6px;margin-left:4px;border-radius:10px;background:var(--accent);color:#1a0d02;font-size:12px;line-height:20px}
+.btn{height:40px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-weight:600}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#1a0d02}
+.btn.small{height:34px;padding:0 10px;font-size:14px}
+.btn:focus-visible,.tool:focus-visible,.sw:focus-visible,nav button:focus-visible{outline:3px solid #6cb4ff;outline-offset:2px}
+.hide{display:none!important}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#121a22;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20;max-width:90vw}
+#toast.on{opacity:1}
+</style>
+</head>
+<body>
+<header>
+  <h1>Rink<span>Board</span></h1>
+  <nav role="tablist">
+    <button role="tab" data-tab="draw" aria-selected="true">Draw</button>
+    <button role="tab" data-tab="mine" aria-selected="false">My drills</button>
+    <button role="tab" data-tab="lib" aria-selected="false">Drill library</button>
+    <button role="tab" data-tab="plan" aria-selected="false">Practice plan<span id="planCount">0</span></button>
+  </nav>
+</header>
+
+<!-- ================= DRAW ================= -->
+<style>
+#draw .top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 14px;background:var(--panel);border-bottom:1px solid var(--line)}
+#name{flex:1 1 220px;max-width:420px;height:40px;border-radius:8px;border:1px solid var(--line);background:transparent;padding:0 10px;font-size:16px}
+#bar{display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px;background:var(--panel);border-bottom:1px solid var(--line);align-items:center}
+.grp{display:flex;gap:4px;flex-wrap:wrap;align-items:center;padding-right:8px;margin-right:2px;border-right:1px solid var(--line)}
+.grp:last-child{border-right:0}
+.tool{min-width:44px;height:44px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:transparent;cursor:pointer;display:flex;align-items:center;gap:6px;font-size:14px;font-weight:500}
+.tool svg{width:26px;height:18px;flex:none}
+.tool[aria-pressed=true]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+.sw{width:32px;height:32px;border-radius:50%;border:3px solid var(--panel);box-shadow:0 0 0 1px var(--line);cursor:pointer}
+.sw[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}
+#label{width:64px;height:40px;border-radius:8px;border:1px solid var(--line);background:transparent;padding:0 8px;font-size:16px;text-align:center}
+#opts{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.lbl{font-size:12px;color:var(--muted);margin-right:2px}
+.work{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px;padding:14px;max-width:1500px;margin:0 auto}
+@media(max-width:900px){.work{grid-template-columns:minmax(0,1fr)}}
+#wrap{background:#fff;border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,.15);overflow:hidden}
+canvas{display:block;width:100%;touch-action:none;cursor:crosshair}
+aside{display:flex;flex-direction:column;gap:10px}
+aside label{font-weight:600;font-size:14px}
+#notes{min-height:170px;resize:vertical;border-radius:10px;border:1px solid var(--line);background:var(--panel);padding:10px;font-size:16px}
+.key{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px;color:var(--muted)}
+.key b{color:var(--ink)}
+</style>
+<section id="draw">
+  <div class="top">
+    <input id="name" placeholder="Drill name" aria-label="Drill name">
+    <select id="rink" class="btn" aria-label="Rink"><option value="quarter">Quarter ice</option><option value="zone" selected>Half ice</option><option value="full">Full ice</option></select>
+    <button class="btn" id="newBtn">New</button>
+    <button class="btn" id="saveMine">Save to My drills</button>
+    <button class="btn primary" id="addPlan">Add to plan</button>
+    <button class="btn" id="pngBtn">Download PNG</button>
+    <button class="btn" id="fileBtn">Save drill file</button>
+    <button class="btn" id="openBtn">Open file</button>
+  </div>
+  <div id="bar">
+    <div class="grp" id="lines"></div>
+    <div class="grp" id="things"></div>
+    <div class="grp" id="edit"></div>
+    <div class="grp"><span class="lbl">Colour</span><span id="swatches" style="display:flex;gap:6px"></span></div>
+    <div class="grp" id="opts"></div>
+  </div>
+  <div class="work">
+    <div id="wrap"><canvas id="cv" aria-label="Rink drawing area"></canvas></div>
+    <aside>
+      <label for="notes">Drill description</label>
+      <textarea id="notes" placeholder="What happens in the drill — this becomes the description in your practice plan."></textarea>
+      <div class="key"><b>How it works.</b> Pick a line or item, then drag or tap on the rink. Lines end in an arrow. <b>Move</b> drags anything; <b>Erase</b> removes what you tap. Your work is kept in this browser. <b>Save drill file</b> downloads a .json you can open again later or share.</div>
+    </aside>
+  </div>
+</section>
+
+<!-- ================= LISTS ================= -->
+<style>
+.page{max-width:1100px;margin:0 auto;padding:18px 14px 40px}
+.page h2{font:700 30px/1.05 "Barlow Semi Condensed",sans-serif;margin:4px 0 6px}
+.page p.sub{color:var(--muted);margin:0 0 14px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+.tools input,.tools select{height:40px;border-radius:8px;border:1px solid var(--line);background:var(--panel);padding:0 10px;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.card img{width:100%;display:block;background:#fff;border-bottom:1px solid var(--line)}
+.card .b{padding:10px 12px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{margin:0;font-size:16px}
+.card .meta{font-size:13px;color:var(--muted)}
+.card .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}
+.empty{background:var(--panel);border:1px dashed var(--line);border-radius:12px;padding:24px;color:var(--muted);text-align:center}
+</style>
+<section id="mine" class="hide"><div class="page">
+  <h2>My drills</h2>
+  <p class="sub">Drills you saved in this browser. Download a drill file to keep a copy or share it.</p>
+  <div class="tools"><input id="mineQ" placeholder="Search my drills" aria-label="Search my drills"></div>
+  <div id="mineList" class="grid"></div>
+</div></section>
+
+<section id="lib" class="hide"><div class="page">
+  <h2>Drill library</h2>
+  <p class="sub">Shared drills. Open one to make your own copy, or add it straight to your practice plan.</p>
+  <div class="tools"><input id="libQ" placeholder="Search drills" aria-label="Search drills"><select id="libR" aria-label="Rink"><option value="">All ice</option><option value="quarter">Quarter ice</option><option value="zone">Half ice</option><option value="full">Full ice</option></select></div>
+  <div id="libList" class="grid"></div>
+</div></section>
+
+<!-- ================= PLAN ================= -->
+<style>
+.pform{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:10px;margin-bottom:14px}
+.pform input{height:42px;border-radius:8px;border:1px solid var(--line);background:var(--panel);padding:0 10px;font-size:16px;width:100%}
+.prow{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:10px}
+.prow img{width:120px;border-radius:6px;background:#fff;border:1px solid var(--line)}
+.prow .mid{display:flex;flex-direction:column;gap:6px}
+.prow .mid .t{font-weight:600}
+.prow .mid .f{display:flex;gap:6px;flex-wrap:wrap}
+.prow .mid input{height:36px;border-radius:8px;border:1px solid var(--line);background:transparent;padding:0 8px;font-size:16px}
+.prow .mid input.num{width:70px}.prow .mid input.note{flex:1 1 140px}
+.prow .side{display:flex;flex-direction:column;gap:4px}
+@media(max-width:600px){.prow{grid-template-columns:80px minmax(0,1fr)}.prow img{width:80px}.prow .side{grid-column:1/-1;flex-direction:row}}
+</style>
+<section id="plan" class="hide"><div class="page">
+  <h2>Practice plan</h2>
+  <p class="sub">Add drills from Draw, My drills or the library, put them in order, then export a PDF.</p>
+  <div class="pform"><input id="pTitle" placeholder="Plan title (e.g. U13C practice)" aria-label="Plan title"><input id="pDate" type="date" aria-label="Date"></div>
+  <div class="tools">
+    <button class="btn primary" id="pdfBtn">Export PDF</button>
+    <button class="btn" id="planSave">Save plan file</button>
+    <button class="btn" id="planOpen">Open plan file</button>
+    <button class="btn" id="planClear">Clear plan</button>
+  </div>
+  <div id="planList"></div>
+</div></section>
+
+<style>
+#dlg{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:9}
+#dlg.on{display:flex}
+#dlg .box{background:var(--panel);color:var(--ink);border-radius:12px;max-width:min(560px,100%);padding:18px;width:100%}
+#dlg h2{font:700 22px/1.1 "Barlow Semi Condensed",sans-serif;margin:0 0 8px}
+#dlg .acts{display:flex;gap:8px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap}
+</style>
+<div id="dlg" role="dialog" aria-modal="true"><div class="box" id="dlgBox"></div></div>
+<div id="toast" role="status"></div>
+<input type="file" id="fileIn" accept=".json,application/json" class="hide">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+{
+/* ============ constants & format ============ */
+const APP='RinkBoard',FORMAT=1;
+const RED='#d8352f',BLUE='#2a59a8',CREASE='#bfe0f5',ORANGE='#f47c20';
+const COLORS=['#111111',ORANGE,'#3dbb4a','#2a59a8','#d8352f'];
+const H=42.5,R=28;
+const KNOWN=new Set(['skate','back','carry','pass','shot','player','goalie','coach','cone','net','puck','pucks','text','tire','bumper','stick','pivot']);
+const LINES=[['skate','Skate','M2 9 H22'],['back','Backwards','M2 9 H22'],['carry','Puck carry','M2 9 q2.5-5 5 0 t5 0 t5 0 t5 0'],['pass','Pass','M2 9 H22'],['shot','Shot','M2 7 H22 M2 11 H22']];
+const THINGS=[['player','Player'],['goalie','Goalie'],['coach','Coach'],['cone','Cone'],['net','Net'],['puck','Puck'],['pucks','Pucks'],['tire','Tire'],['bumper','Bumper'],['stick','Stick'],['pivot','Pivot'],['text','Text']];
+const RINKNAME={quarter:'Quarter ice',zone:'Half ice',full:'Full ice'};
+
+/* migrate any drill object (old sketcher data, or older RinkBoard versions) to the current format */
+function migrate(d){
+  d=Object.assign({},d||{});
+  let v=d.version||0;
+  if(v<1){ /* version 0: Claude sketcher data — same coordinates, no version */ v=1; }
+  d.version=FORMAT;d.app=APP;
+  d.name=String(d.name||'Untitled drill');d.notes=String(d.notes||'');
+  d.rink=['quarter','zone','full'].includes(d.rink)?d.rink:'zone';
+  d.objs=(Array.isArray(d.objs)?d.objs:[]).filter(o=>o&&KNOWN.has(o.t)).map(o=>{
+    const c=Object.assign({},o);
+    if(c.pts)c.pts=c.pts.filter(p=>p&&isFinite(p.x)&&isFinite(p.y)).map(p=>({x:+p.x,y:+p.y}));
+    else{c.x=+c.x||0;c.y=+c.y||0;}
+    if(c.label!=null)c.label=String(c.label).slice(0,40);
+    return c;});
+  delete d.units;delete d.updated;
+  return d;
+}
+const fileOf=d=>({app:APP,version:FORMAT,units:'feet: x from end boards (0) to far end boards (200); y from centre (-42.5 to 42.5)',name:d.name,rink:d.rink,notes:d.notes,objs:d.objs});
+
+/* ============ helpers ============ */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}};
+let toastT;function toast(t){const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('on'),2600);}
+function download(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},3000);}
+const safeName=s=>(String(s||'drill').replace(/[^\w \-]/g,'').trim()||'drill');
+const uid=()=>'d'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+function localToday(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+
+/* ============ state ============ */
+let S=migrate(store.get('rb.current',{name:'',rink:'zone',notes:'',objs:[]}));S.id=store.get('rb.currentId',null);
+let mine=store.get('rb.mine',[]);
+let plan=store.get('rb.plan',{title:'',date:localToday(),items:[]});
+let hist=[],future=[],tool='skate',color=COLORS[0],netDir='right',angle=0,label='F',txt='1',drag=null,cur=null;
+
+/* ============ rink drawing (shared by canvas, thumbnails, PNG, PDF) ============ */
+function boundsOf(r){return r==='full'?{x0:-2,x1:202,y0:-44,y1:44}:r==='quarter'?{x0:-2,x1:102,y0:-3,y1:44}:{x0:-2,x1:102,y0:-44,y1:44};}
+function rink(c,k,b,full){
+  const P=(x,y)=>[(x-b.x0)*k,(b.y1-y)*k];
+  c.lineCap='round';c.lineJoin='round';
+  c.beginPath();
+  const corner=(cx,cy,a0,a1)=>{for(let i=0;i<=24;i++){const a=a0+(a1-a0)*i/24;const p=P(cx+R*Math.cos(a),cy+R*Math.sin(a));c.lineTo(p[0],p[1]);}};
+  if(full){corner(R,H-R,Math.PI/2,Math.PI);corner(R,-H+R,Math.PI,1.5*Math.PI);corner(200-R,-H+R,1.5*Math.PI,2*Math.PI);corner(200-R,H-R,0,Math.PI/2);c.closePath();}
+  else{let p=P(103,H);c.moveTo(p[0],p[1]);corner(R,H-R,Math.PI/2,Math.PI);corner(R,-H+R,Math.PI,1.5*Math.PI);p=P(103,-H);c.lineTo(p[0],p[1]);}
+  c.fillStyle='#fff';c.fill();c.strokeStyle='#222';c.lineWidth=.55*k;c.stroke();
+  const line=(x1,y1,x2,y2,col,w,dash)=>{c.beginPath();c.setLineDash(dash?dash.map(d=>d*k):[]);const a=P(x1,y1),q=P(x2,y2);c.moveTo(a[0],a[1]);c.lineTo(q[0],q[1]);c.strokeStyle=col;c.lineWidth=w*k;c.stroke();c.setLineDash([]);};
+  const circ=(x,y,r,col,w,fill)=>{c.beginPath();const p=P(x,y);c.arc(p[0],p[1],r*k,0,7);if(fill){c.fillStyle=col;c.fill();}else{c.strokeStyle=col;c.lineWidth=w*k;c.stroke();}};
+  const gy=Math.sqrt(R*R-(R-11)**2)+H-R;
+  for(const [x0,s] of (full?[[0,1],[200,-1]]:[[0,1]])){
+    const gx=x0+s*11;line(gx,-gy,gx,gy,RED,.3);
+    c.beginPath();const p=P(gx,0);c.moveTo(p[0],p[1]-6*k);c.arc(p[0],p[1],6*k,s>0?-Math.PI/2:Math.PI/2,s>0?Math.PI/2:1.5*Math.PI);c.closePath();c.fillStyle=CREASE;c.fill();c.strokeStyle=RED;c.lineWidth=.25*k;c.stroke();
+    for(const cy of [22,-22]){
+      const cx=x0+s*31;circ(cx,cy,15,RED,.35);circ(cx,cy,1,RED,0,true);
+      for(const a of[-1,1])for(const q of[-1,1]){line(cx+a*2,cy+q*.9,cx+a*2,cy+q*3,RED,.25);line(cx+a*2,cy+q*.9,cx+a*5,cy+q*.9,RED,.25);line(cx+a*2.9,cy+q*14.7,cx+a*2.9,cy+q*17,RED,.25);}
+      circ(x0+s*80,cy,1,RED,0,true);
+    }
+    c.fillStyle=BLUE;const q=P(x0+s*75-.7,H);c.fillRect(q[0],q[1],1.5*k,2*H*k);
+  }
+  line(100,-H,100,H,RED,.8,[4,1.5]);
+  if(full){circ(100,0,15,BLUE,.3);circ(100,0,.8,BLUE,0,true);}
+  else{c.beginPath();const p=P(100,0);c.arc(p[0],p[1],15*k,Math.PI/2,1.5*Math.PI);c.strokeStyle=BLUE;c.lineWidth=.3*k;c.stroke();}
+}
+function smooth(pts){
+  if(pts.length<3)return pts.slice();
+  const out=[];for(let i=0;i<pts.length-1;i++){const p0=pts[i-1]||pts[i],p1=pts[i],p2=pts[i+1],p3=pts[i+2]||p2;
+    for(let t=0;t<1;t+=.125){const t2=t*t,t3=t2*t;out.push({x:.5*((2*p1.x)+(-p0.x+p2.x)*t+(2*p0.x-5*p1.x+4*p2.x-p3.x)*t2+(-p0.x+3*p1.x-3*p2.x+p3.x)*t3),y:.5*((2*p1.y)+(-p0.y+p2.y)*t+(2*p0.y-5*p1.y+4*p2.y-p3.y)*t2+(-p0.y+3*p1.y-3*p2.y+p3.y)*t3)});}}
+  out.push(pts[pts.length-1]);return out;
+}
+function resample(pts,step){const out=[pts[0]];let acc=0;for(let i=1;i<pts.length;i++){let a=pts[i-1],q=pts[i];let d=Math.hypot(q.x-a.x,q.y-a.y);while(d>0&&acc+d>=step){const t=(step-acc)/d;a={x:a.x+(q.x-a.x)*t,y:a.y+(q.y-a.y)*t};out.push(a);d=Math.hypot(q.x-a.x,q.y-a.y);acc=0;}acc+=d;}out.push(pts[pts.length-1]);return out;}
+function drawStroke(c,k,b,o){
+  const P=p=>[(p.x-b.x0)*k,(b.y1-p.y)*k];
+  if(!o.pts||o.pts.length<2)return;
+  let pts=resample(smooth(o.pts),.4);if(pts.length<2)return;
+  c.strokeStyle=o.c||'#111';c.fillStyle=o.c||'#111';c.lineWidth=.38*k;c.lineCap='round';c.lineJoin='round';
+  const end=pts[pts.length-1],pre=pts[Math.max(0,pts.length-6)];
+  const path=(arr,off)=>{c.beginPath();arr.forEach((p,i)=>{const q=P({x:p.x+(off?off[i].x:0),y:p.y+(off?off[i].y:0)});i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]);});c.stroke();};
+  const normals=pts.map((p,i)=>{const a=pts[Math.max(0,i-1)],q=pts[Math.min(pts.length-1,i+1)];const dx=q.x-a.x,dy=q.y-a.y,l=Math.hypot(dx,dy)||1;return{x:-dy/l,y:dx/l};});
+  const body=pts.slice(0,Math.max(2,pts.length-4));
+  if(o.t==='carry'){let L=0;const off=body.map((p,i)=>{if(i)L+=Math.hypot(p.x-body[i-1].x,p.y-body[i-1].y);const a=.75*Math.sin(L*1.7);return{x:normals[i].x*a,y:normals[i].y*a};});path(body,off);path(pts.slice(body.length-1));}
+  else if(o.t==='shot'){const o1=pts.map((p,i)=>({x:normals[i].x*.5,y:normals[i].y*.5})),o2=o1.map(v=>({x:-v.x,y:-v.y}));c.lineWidth=.3*k;path(body,o1);path(body,o2);}
+  else{c.setLineDash(o.t==='pass'?[1.6*k,1.2*k]:o.t==='back'?[.15*k,.9*k]:[]);path(pts);c.setLineDash([]);}
+  const a=Math.atan2(-(end.y-pre.y),end.x-pre.x),e=P(end),L=2.4*k,Wd=1.1*k;
+  c.beginPath();c.moveTo(e[0],e[1]);c.lineTo(e[0]-L*Math.cos(a)+Wd*Math.sin(a),e[1]-L*Math.sin(a)-Wd*Math.cos(a));c.lineTo(e[0]-L*Math.cos(a)-Wd*Math.sin(a),e[1]-L*Math.sin(a)+Wd*Math.cos(a));c.closePath();c.fill();
+}
+function drawThing(c,k,b,o){
+  const p=[(o.x-b.x0)*k,(b.y1-o.y)*k];
+  const disc=(fill,t,ring,tc)=>{c.beginPath();c.arc(p[0],p[1],2.2*k,0,7);c.fillStyle=fill;c.fill();if(ring){c.lineWidth=.35*k;c.strokeStyle='#111';c.stroke();}
+    if(t){c.fillStyle=tc||'#fff';c.font='700 '+(t.length>1?1.75:2.3)*k+'px Inter,Arial,sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(t,p[0],p[1]+.1*k);}};
+  const rotated=(fn)=>{c.save();c.translate(p[0],p[1]);c.rotate(-(o.a||0)*Math.PI/180);c.scale(k,k);fn();c.restore();};
+  switch(o.t){
+    case 'player':disc(o.c||'#111',o.label||'');break;
+    case 'goalie':disc(o.c||'#111','G');break;
+    case 'coach':disc('#fff','C',true,'#111');break;
+    case 'cone':c.beginPath();c.moveTo(p[0],p[1]-2*k);c.lineTo(p[0]+1.3*k,p[1]+1.4*k);c.lineTo(p[0]-1.3*k,p[1]+1.4*k);c.closePath();c.fillStyle=ORANGE;c.fill();break;
+    case 'puck':c.beginPath();c.arc(p[0],p[1],.75*k,0,7);c.fillStyle='#111';c.fill();break;
+    case 'pucks':[[0,0],[1,.6],[.4,-.9],[1.4,-.4],[-.6,.9]].forEach(([dx,dy])=>{c.beginPath();c.arc(p[0]+dx*k,p[1]-dy*k,.42*k,0,7);c.fillStyle='#111';c.fill();});break;
+    case 'text':c.fillStyle=o.c||'#111';c.font='600 '+2.6*k+'px Inter,Arial,sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(o.label||'',p[0],p[1]);break;
+    case 'tire':c.beginPath();c.arc(p[0],p[1],2.1*k,0,7);c.fillStyle='#2b2b2b';c.fill();c.beginPath();c.arc(p[0],p[1],1.05*k,0,7);c.fillStyle='#fff';c.fill();break;
+    case 'bumper':rotated(()=>{c.beginPath();if(c.roundRect)c.roundRect(-3.5,-.8,7,1.6,.8);else c.rect(-3.5,-.8,7,1.6);c.fillStyle='#2a59a8';c.fill();});break;
+    case 'stick':rotated(()=>{c.fillStyle='#111';c.fillRect(-2.8,-.35,5.6,.7);});break;
+    case 'pivot':{c.save();c.translate(p[0],p[1]);c.strokeStyle=o.c||'#111';c.fillStyle=o.c||'#111';c.lineWidth=.35*k;c.beginPath();c.arc(0,0,1.5*k,Math.PI*.15,Math.PI*1.75);c.stroke();
+      const ax=1.5*k*Math.cos(Math.PI*1.75),ay=1.5*k*Math.sin(Math.PI*1.75);c.beginPath();c.moveTo(ax+.9*k,ay+.2*k);c.lineTo(ax-.2*k,ay-.9*k);c.lineTo(ax-.3*k,ay+.6*k);c.closePath();c.fill();c.restore();break;}
+    case 'net':{const rot={right:0,up:-Math.PI/2,left:Math.PI,down:Math.PI/2}[o.dir||'right'];
+      const np=()=>{c.beginPath();c.moveTo(0,-3);c.lineTo(-0.8,-3);c.bezierCurveTo(-2.2,-3.1,-3.4,-2.7,-3.4,-1.6);c.bezierCurveTo(-3.4,-0.65,-3.15,-0.3,-3.0,0);c.bezierCurveTo(-3.15,0.3,-3.4,0.65,-3.4,1.6);c.bezierCurveTo(-3.4,2.7,-2.2,3.1,-0.8,3);c.lineTo(0,3);c.closePath();};
+      c.save();c.translate(p[0],p[1]);c.rotate(rot);c.scale(k,k);np();c.fillStyle='#fff';c.fill();
+      c.save();np();c.clip();c.strokeStyle=RED;c.lineWidth=.1;c.beginPath();for(let v=-3;v<=3;v+=.75){c.moveTo(-4,v);c.lineTo(0,v);}for(let u=0;u>=-4;u-=.75){c.moveTo(u,-3.2);c.lineTo(u,3.2);}c.stroke();c.restore();
+      np();c.strokeStyle=RED;c.lineWidth=.3;c.stroke();c.lineWidth=.55;c.beginPath();c.moveTo(0,-3);c.lineTo(0,3);c.stroke();c.restore();break;}
+  }
+}
+function paintDrill(c,k,d,extra){const b=boundsOf(d.rink);rink(c,k,b,d.rink==='full');for(const o of d.objs)(o.pts?drawStroke:drawThing)(c,k,b,o);if(extra)drawStroke(c,k,b,extra);}
+function renderCanvas(d,k,title){
+  const b=boundsOf(d.rink),top=title?Math.round(5*k):0,c=document.createElement('canvas');
+  c.width=Math.round((b.x1-b.x0)*k);c.height=Math.round((b.y1-b.y0)*k)+top;
+  const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);
+  if(title){x.fillStyle='#111';x.font='700 '+Math.round(2.8*k)+'px Inter,Arial,sans-serif';x.textBaseline='middle';x.fillText(d.name,1.5*k,top/2);}
+  x.translate(0,top);paintDrill(x,k,d);return c;
+}
+const thumb=d=>renderCanvas(d,3).toDataURL('image/png');
+
+/* ============ toolbar ============ */
+function btn(parent,key,text,svgPath,fn,toggle=true){
+  const b=document.createElement('button');b.className='tool';b.dataset.k=key;if(toggle)b.setAttribute('aria-pressed','false');
+  if(svgPath)b.innerHTML='<svg viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="2"'+(key==='back'?' stroke-dasharray="1 3"':key==='pass'?' stroke-dasharray="4 3"':'')+'><path d="'+svgPath+'"/></svg>';
+  b.appendChild(document.createTextNode(text));b.onclick=()=>fn(key);parent.appendChild(b);return b;
+}
+LINES.forEach(([k,t,p])=>btn($('lines'),k,t,p,setTool));
+THINGS.forEach(([k,t])=>btn($('things'),k,t,null,setTool));
+[['move','Move'],['erase','Erase']].forEach(([k,t])=>btn($('edit'),k,t,null,setTool));
+btn($('edit'),'undo','Undo',null,()=>undo(),false);
+btn($('edit'),'redo','Redo',null,()=>redo(),false);
+btn($('edit'),'clear','Clear',null,()=>{if(!S.objs.length)return;push();S.objs=[];draw();persist();},false);
+COLORS.forEach(c=>{const s=document.createElement('button');s.className='sw';s.style.background=c;s.setAttribute('aria-label','Colour '+c);s.setAttribute('aria-pressed',c===color);s.onclick=()=>{color=c;document.querySelectorAll('.sw').forEach(x=>x.setAttribute('aria-pressed',x===s));};$('swatches').appendChild(s);});
+function setTool(k){tool=k;document.querySelectorAll('#bar .tool[aria-pressed]').forEach(b=>{if(b.closest('#opts'))return;b.setAttribute('aria-pressed',b.dataset.k===k);});renderOpts();}
+function choice(o,items,curVal,onPick){items.forEach(([v,t,aria])=>{const b=document.createElement('button');b.className='tool';b.textContent=t;if(aria)b.setAttribute('aria-label',aria);b.setAttribute('aria-pressed',v===curVal);b.onclick=()=>{onPick(v);o.querySelectorAll('button').forEach(x=>{if(x.dataset.grp==='c')x.setAttribute('aria-pressed',x===b);});};b.dataset.grp='c';o.appendChild(b);});}
+function renderOpts(){
+  const o=$('opts');o.innerHTML='';const lab=t=>{const l=document.createElement('span');l.className='lbl';l.textContent=t;o.appendChild(l);};
+  if(tool==='player'){
+    lab('Label');const i=document.createElement('input');i.id='label';i.value=label;i.maxLength=3;i.oninput=()=>{label=i.value;};o.appendChild(i);
+    choice(o,['F','D','F1','F2','F3','D1','D2','X','O'].map(t=>[t,t]),label,v=>{label=v;i.value=v;});
+  }else if(tool==='text'){
+    lab('Text');const i=document.createElement('input');i.id='label';i.style.width='170px';i.value=txt;i.maxLength=40;i.oninput=()=>{txt=i.value;};o.appendChild(i);
+  }else if(tool==='net'){lab('Net opens');choice(o,[['right','→','Opens right'],['left','←','Opens left'],['down','↓','Opens down'],['up','↑','Opens up']],netDir,v=>netDir=v);}
+  else if(tool==='bumper'||tool==='stick'){lab('Angle');choice(o,[[0,'—','Flat'],[90,'|','Upright'],[45,'/','Tilted right'],[135,'\\','Tilted left']],angle,v=>angle=v);}
+  else lab(tool==='move'?'Drag a line or item':tool==='erase'?'Tap a line or item to remove it':tool==='pivot'?'Tap where the player pivots':LINES.some(l=>l[0]===tool)?'Drag on the rink to draw':'Tap the rink to place');
+}
+
+/* ============ canvas ============ */
+const cv=$('cv'),ctx=cv.getContext('2d');let W=0,Hh=0,scale=1;
+function resize(){
+  if($('draw').classList.contains('hide'))return;
+  const b=boundsOf(S.rink),w=$('wrap').clientWidth,dpr=window.devicePixelRatio||1;if(!w)return;
+  const h=w*(b.y1-b.y0)/(b.x1-b.x0);cv.style.height=h+'px';cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);W=w;Hh=h;scale=w/(b.x1-b.x0);draw();
+}
+function draw(){if(!W)return;const dpr=cv.width/W;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle='#fff';ctx.fillRect(0,0,W,Hh);paintDrill(ctx,scale,S,cur);}
+function toWorld(e){const r=cv.getBoundingClientRect(),b=boundsOf(S.rink);return {x:b.x0+(e.clientX-r.left)/scale,y:b.y1-(e.clientY-r.top)/scale};}
+function push(){hist.push(JSON.stringify(S.objs));if(hist.length>200)hist.shift();future=[];}
+function undo(){if(!hist.length)return;future.push(JSON.stringify(S.objs));S.objs=JSON.parse(hist.pop());draw();persist();}
+function redo(){if(!future.length)return;hist.push(JSON.stringify(S.objs));S.objs=JSON.parse(future.pop());draw();persist();}
+function persist(){S.name=$('name').value;S.notes=$('notes').value;store.set('rb.current',fileOf(S));store.set('rb.currentId',S.id||null);}
+function loadIntoEditor(d,id){S=migrate(JSON.parse(JSON.stringify(d)));S.id=id||null;hist=[];future=[];$('name').value=S.name==='Untitled drill'?'':S.name;$('notes').value=S.notes;$('rink').value=S.rink;persist();showTab('draw');}
+$('name').value=S.name==='Untitled drill'?'':S.name;$('notes').value=S.notes;$('rink').value=S.rink;
+$('name').oninput=persist;$('notes').oninput=persist;
+$('rink').onchange=()=>{S.rink=$('rink').value;resize();persist();};
+function hit(w){let best=null,bd=1e9;for(let i=S.objs.length-1;i>=0;i--){const o=S.objs[i];const d=o.pts?Math.min(...o.pts.map(p=>Math.hypot(p.x-w.x,p.y-w.y))):Math.hypot(o.x-w.x,o.y-w.y);if(d<bd){bd=d;best=i;}}return bd<3.2?best:null;}
+const isLine=t=>LINES.some(l=>l[0]===t);
+cv.addEventListener('pointerdown',e=>{
+  e.preventDefault();cv.setPointerCapture(e.pointerId);const w=toWorld(e);
+  if(isLine(tool))cur={t:tool,c:color,pts:[w]};
+  else if(tool==='move'){const i=hit(w);if(i!==null){push();drag={i,last:w};}}
+  else if(tool==='erase'){const i=hit(w);if(i!==null){push();S.objs.splice(i,1);draw();persist();}}
+  else{push();const o={t:tool,x:+w.x.toFixed(1),y:+w.y.toFixed(1)};
+    if(tool==='player'){o.c=color;o.label=label;}
+    if(tool==='goalie')o.c='#111';
+    if(tool==='text'){o.c=color;o.label=txt;}
+    if(tool==='pivot')o.c=color;
+    if(tool==='net')o.dir=netDir;
+    if(tool==='bumper'||tool==='stick')o.a=angle;
+    S.objs.push(o);draw();persist();}
+});
+cv.addEventListener('pointermove',e=>{
+  if(!cur&&!drag)return;const w=toWorld(e);
+  if(cur){const l=cur.pts[cur.pts.length-1];if(Math.hypot(w.x-l.x,w.y-l.y)>.8){cur.pts.push(w);draw();}}
+  else{const o=S.objs[drag.i],dx=w.x-drag.last.x,dy=w.y-drag.last.y;if(o.pts)o.pts.forEach(p=>{p.x+=dx;p.y+=dy;});else{o.x+=dx;o.y+=dy;}drag.last=w;draw();}
+});
+const up=()=>{
+  if(cur){const p=cur.pts;let len=0;for(let i=1;i<p.length;i++)len+=Math.hypot(p[i].x-p[i-1].x,p[i].y-p[i-1].y);
+    if(len>2.5){push();const keep=[p[0]];for(const q of p){const l=keep[keep.length-1];if(Math.hypot(q.x-l.x,q.y-l.y)>2)keep.push(q);}
+      const last=p[p.length-1];if(keep[keep.length-1]!==last)keep.push(last);cur.pts=keep.map(q=>({x:+q.x.toFixed(1),y:+q.y.toFixed(1)}));S.objs.push(cur);}
+    cur=null;draw();persist();}
+  if(drag){const o=S.objs[drag.i];if(o.pts)o.pts=o.pts.map(q=>({x:+q.x.toFixed(1),y:+q.y.toFixed(1)}));else{o.x=+o.x.toFixed(1);o.y=+o.y.toFixed(1);}drag=null;persist();}
+};
+cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+document.addEventListener('keydown',e=>{if($('draw').classList.contains('hide'))return;if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();e.shiftKey?redo():undo();}});
+
+/* ============ draw-tab buttons ============ */
+const curDrill=()=>{persist();const d=fileOf(S);if(!S.name)d.name='Untitled drill';return migrate(d);};
+function fresh(){S=migrate({rink:$('rink').value});S.id=null;S.name='';hist=[];future=[];$('name').value='';$('notes').value='';draw();persist();toast('New drill.');}
+$('newBtn').onclick=()=>{if(!S.objs.length)return fresh();ask('Start a new drill?','Anything not saved to My drills or a drill file will be cleared.','New drill',fresh);};
+$('saveMine').onclick=()=>{
+  const d=curDrill();if(!S.id)S.id=uid();
+  const i=mine.findIndex(m=>m.id===S.id),rec={id:S.id,updated:Date.now(),drill:d};
+  if(i>=0)mine[i]=rec;else mine.unshift(rec);store.set('rb.mine',mine);persist();toast('Saved “'+d.name+'” to My drills.');
+};
+$('addPlan').onclick=()=>{const d=curDrill();plan.items.push({drill:d,num:'',note:''});savePlan();toast('Added “'+d.name+'” to the practice plan.');};
+$('pngBtn').onclick=()=>{const d=curDrill();renderCanvas(d,14,true).toBlob(b=>download(b,safeName(d.name)+'.png'),'image/png');};
+$('fileBtn').onclick=()=>{const d=curDrill();download(new Blob([JSON.stringify(fileOf(d),null,1)],{type:'application/json'}),safeName(d.name)+'.drill.json');};
+let fileMode='any';
+$('openBtn').onclick=()=>{fileMode='any';$('fileIn').click();};
+$('fileIn').onchange=async()=>{
+  const f=$('fileIn').files[0];$('fileIn').value='';if(!f)return;
+  let data;try{data=JSON.parse(await f.text());}catch(e){toast('That file isn’t a RinkBoard drill or plan.');return;}
+  if(data&&Array.isArray(data.items)){ // plan file
+    plan={title:String(data.title||''),date:String(data.date||localToday()),items:data.items.filter(it=>it&&it.drill).map(it=>({drill:migrate(it.drill),num:String(it.num||''),note:String(it.note||'')}))};
+    savePlan();showTab('plan');toast('Opened plan “'+(plan.title||'Untitled')+'”.');return;}
+  if(data&&Array.isArray(data.objs)){loadIntoEditor(data,null);toast('Opened “'+(data.name||'drill')+'”.');return;}
+  toast('That file isn’t a RinkBoard drill or plan.');
+};
+
+/* ============ tabs ============ */
+function showTab(t){
+  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));
+  ['draw','mine','lib','plan'].forEach(s=>$(s).classList.toggle('hide',s!==t));
+  if(t==='draw')requestAnimationFrame(resize);if(t==='mine')renderMine();if(t==='lib')renderLib();if(t==='plan')renderPlan();
+  try{history.replaceState(null,'','#'+t);}catch(e){}
+}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+
+/* ============ My drills ============ */
+function card(d,metaText,actions){
+  const el=document.createElement('div');el.className='card';
+  const img=document.createElement('img');img.alt='';img.src=thumb(d);el.appendChild(img);
+  const b=document.createElement('div');b.className='b';
+  const h=document.createElement('h3');h.textContent=d.name;b.appendChild(h);
+  const m=document.createElement('div');m.className='meta';m.textContent=metaText;b.appendChild(m);
+  const a=document.createElement('div');a.className='acts';
+  actions.forEach(([t,fn,primary])=>{const x=document.createElement('button');x.className='btn small'+(primary?' primary':'');x.textContent=t;x.onclick=fn;a.appendChild(x);});
+  b.appendChild(a);el.appendChild(b);return el;
+}
+function renderMine(){
+  const q=$('mineQ').value.trim().toLowerCase(),list=$('mineList');list.innerHTML='';
+  const items=mine.filter(m=>!q||(m.drill.name+' '+m.drill.notes).toLowerCase().includes(q));
+  if(!items.length){list.innerHTML='<div class="empty">'+(mine.length?'No drills match.':'No saved drills yet. Draw one and tap “Save to My drills”.')+'</div>';return;}
+  items.forEach(m=>{const d=migrate(m.drill);list.appendChild(card(d,RINKNAME[d.rink]+' · '+new Date(m.updated).toLocaleDateString(),[
+    ['Open',()=>{loadIntoEditor(d,m.id);toast('Opened “'+d.name+'”.');}],
+    ['Add to plan',()=>{plan.items.push({drill:d,num:'',note:''});savePlan();toast('Added to plan.');},true],
+    ['File',()=>download(new Blob([JSON.stringify(fileOf(d),null,1)],{type:'application/json'}),safeName(d.name)+'.drill.json')],
+    ['Delete',()=>ask('Delete “'+d.name+'”?','This removes it from My drills in this browser.','Delete',()=>{mine=mine.filter(x=>x.id!==m.id);store.set('rb.mine',mine);renderMine();})]
+  ]));});
+}
+$('mineQ').oninput=renderMine;
+
+/* ============ Library ============ */
+let lib=null,libErr='';
+async function loadLib(){
+  if(lib||libErr)return;
+  try{const r=await fetch('drills/index.json',{cache:'no-cache'});if(!r.ok)throw 0;const idx=await r.json();
+    lib=(idx.drills||[]).map(e=>({file:String(e.file),name:String(e.name||''),rink:String(e.rink||'zone'),tags:(e.tags||[]).map(String),d:null}));}
+  catch(e){libErr='The drill library couldn’t load. It works when RinkBoard is opened from its website.';}
+}
+async function getLibDrill(e){if(e.d)return e.d;const r=await fetch(e.file,{cache:'no-cache'});e.d=migrate(await r.json());return e.d;}
+async function renderLib(){
+  const list=$('libList');if(!lib&&!libErr)list.innerHTML='<div class="empty">Loading the library…</div>';
+  await loadLib();list.innerHTML='';
+  if(libErr){list.innerHTML='<div class="empty">'+esc(libErr)+'</div>';return;}
+  const q=$('libQ').value.trim().toLowerCase(),rf=$('libR').value;
+  const items=lib.filter(e=>(!rf||e.rink===rf)&&(!q||(e.name+' '+e.tags.join(' ')).toLowerCase().includes(q)));
+  if(!items.length){list.innerHTML='<div class="empty">No drills match.</div>';return;}
+  for(const e of items){
+    let d;try{d=await getLibDrill(e);}catch(x){continue;}
+    list.appendChild(card(d,RINKNAME[d.rink]+(e.tags.length?' · '+e.tags.join(', '):''),[
+      ['Open a copy',()=>{loadIntoEditor(d,null);toast('Opened a copy of “'+d.name+'”.');}],
+      ['Add to plan',()=>{plan.items.push({drill:migrate(d),num:'',note:''});savePlan();toast('Added to plan.');},true]
+    ]));
+  }
+}
+$('libQ').oninput=renderLib;$('libR').onchange=renderLib;
+
+/* ============ Practice plan ============ */
+function savePlan(){store.set('rb.plan',plan);$('planCount').textContent=plan.items.length;}
+$('pTitle').value=plan.title;$('pDate').value=plan.date||'';
+$('pTitle').oninput=()=>{plan.title=$('pTitle').value;savePlan();};
+$('pDate').oninput=()=>{plan.date=$('pDate').value;savePlan();};
+function renderPlan(){
+  const list=$('planList');list.innerHTML='';
+  if(!plan.items.length){list.innerHTML='<div class="empty">No drills yet. Use “Add to plan” on a drill.</div>';return;}
+  plan.items.forEach((it,i)=>{
+    const row=document.createElement('div');row.className='prow';
+    const img=document.createElement('img');img.alt='';img.src=thumb(it.drill);row.appendChild(img);
+    const mid=document.createElement('div');mid.className='mid';
+    const t=document.createElement('div');t.className='t';t.textContent=(it.num||String(i+1))+'.  '+it.drill.name;mid.appendChild(t);
+    const f=document.createElement('div');f.className='f';
+    const num=document.createElement('input');num.className='num';num.placeholder=String(i+1);num.value=it.num;num.setAttribute('aria-label','Drill number (e.g. 2A)');num.oninput=()=>{it.num=num.value;t.textContent=(it.num||String(i+1))+'.  '+it.drill.name;savePlan();};
+    const note=document.createElement('input');note.className='note';note.placeholder='Right-hand note, e.g. If time';note.value=it.note;note.setAttribute('aria-label','Note');note.oninput=()=>{it.note=note.value;savePlan();};
+    f.append(num,note);mid.appendChild(f);row.appendChild(mid);
+    const side=document.createElement('div');side.className='side';
+    [['↑','Move up',()=>{if(i>0){[plan.items[i-1],plan.items[i]]=[plan.items[i],plan.items[i-1]];savePlan();renderPlan();}}],
+     ['↓','Move down',()=>{if(i<plan.items.length-1){[plan.items[i+1],plan.items[i]]=[plan.items[i],plan.items[i+1]];savePlan();renderPlan();}}],
+     ['Edit','Open in Draw',()=>{loadIntoEditor(it.drill,null);toast('Editing a copy. Add it to the plan again when done.');}],
+     ['✕','Remove',()=>{plan.items.splice(i,1);savePlan();renderPlan();}]].forEach(([s,a,fn])=>{const b=document.createElement('button');b.className='btn small';b.textContent=s;b.setAttribute('aria-label',a);b.onclick=fn;side.appendChild(b);});
+    row.appendChild(side);list.appendChild(row);
+  });
+}
+$('planSave').onclick=()=>{download(new Blob([JSON.stringify({app:APP,version:FORMAT,title:plan.title,date:plan.date,items:plan.items.map(it=>({num:it.num,note:it.note,drill:fileOf(it.drill)}))},null,1)],{type:'application/json'}),safeName(plan.title||'practice plan')+'.plan.json');};
+$('planOpen').onclick=()=>{$('fileIn').click();};
+$('planClear').onclick=()=>{if(!plan.items.length)return;ask('Clear the practice plan?','All drills will be removed from the plan. Your saved drills are not affected.','Clear',()=>{plan.items=[];savePlan();renderPlan();});};
+
+/* PDF */
+$('pdfBtn').onclick=()=>{
+  if(!plan.items.length){toast('Add some drills to the plan first.');return;}
+  if(!window.jspdf){toast('The PDF tool didn’t load — check your connection and reload.');return;}
+  const {jsPDF}=window.jspdf,doc=new jsPDF({unit:'pt',format:'letter'});
+  const M=70,CW=472,TOP=50,BOT=750;let y=TOP;
+  const gold=()=>doc.setFillColor(185,151,91);
+  const bar=(left,right,center)=>{gold();doc.rect(M,y,CW,20,'F');doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(11);
+    if(center)doc.text(left,M+CW/2,y+14,{align:'center'});else{doc.text(doc.splitTextToSize(left,CW-110)[0],M+6,y+14);if(right)doc.text(right,M+CW-6,y+14,{align:'right'});}};
+  if(plan.title||plan.date){doc.setTextColor(20,20,20);doc.setFont('helvetica','bold');doc.setFontSize(17);
+    let head=plan.title||'Practice plan';if(plan.date){const [Y,Mo,D]=plan.date.split('-').map(Number);head+='  ·  '+new Date(Y,Mo-1,D).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric',year:'numeric'});}
+    doc.text(head,M,y+14);y+=34;}
+  plan.items.forEach((it,i)=>{
+    const d=it.drill,b=boundsOf(d.rink),iw=d.rink==='full'?CW:d.rink==='quarter'?410:320,ih=iw*(b.y1-b.y0)/(b.x1-b.x0);
+    doc.setFont('helvetica','normal');doc.setFontSize(10.5);
+    const paras=String(d.notes||'').split(/\n+/).filter(s=>s.trim());const lines=[];paras.forEach((p,j)=>{lines.push(...doc.splitTextToSize(p.trim(),CW));if(j<paras.length-1)lines.push('');});
+    const th=lines.length*15,need=28+ih+12+th+20;
+    if(y+need>BOT&&y>TOP+40){doc.addPage();y=TOP;}
+    bar((it.num||String(i+1))+'.  '+d.name,it.note);y+=28;
+    doc.addImage(renderCanvas(d,10).toDataURL('image/png'),'PNG',M+(CW-iw)/2,y,iw,ih);y+=ih+12;
+    if(lines.length){doc.setTextColor(34,34,34);doc.setFont('helvetica','normal');doc.setFontSize(10.5);doc.text(lines,M,y+8,{lineHeightFactor:1.43});y+=th;}
+    y+=20;
+  });
+  if(y+24>BOT){doc.addPage();y=TOP;}bar('End of Practice','',true);
+  download(doc.output('blob'),safeName(plan.title||'Practice plan')+(plan.date?' '+plan.date:'')+'.pdf');
+};
+
+/* ============ dialog ============ */
+function ask(title,body,okText,onOk){
+  const b=$('dlgBox');b.innerHTML='';const h=document.createElement('h2');h.textContent=title;const p=document.createElement('p');p.textContent=body;
+  const a=document.createElement('div');a.className='acts';const c=document.createElement('button');c.className='btn';c.textContent='Cancel';c.onclick=close;
+  const o=document.createElement('button');o.className='btn primary';o.textContent=okText;o.onclick=()=>{close();onOk();};a.append(c,o);b.append(h,p,a);$('dlg').classList.add('on');o.focus();
+  function close(){$('dlg').classList.remove('on');}
+}
+$('dlg').onclick=e=>{if(e.target.id==='dlg')$('dlg').classList.remove('on');};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('dlg').classList.remove('on');});
+
+/* ============ start ============ */
+setTool('skate');savePlan();
+new ResizeObserver(resize).observe($('wrap'));
+const start=(location.hash||'').slice(1);showTab(['draw','mine','lib','plan'].includes(start)?start:'draw');
+}
+</script>
+</body>
+</html>

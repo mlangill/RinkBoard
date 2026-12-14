@@ -1,0 +1,305 @@
+{
+ "app": "RinkBoard",
+ "version": 1,
+ "units": "feet: x from end boards (0) to far end boards (200); y from centre (-42.5 to 42.5)",
+ "name": "Halfway Around the World Puck Race (Two Nets)",
+ "rink": "zone",
+ "notes": "Two teams line up at the blue line in line with the cones, one team on each side. Two nets with goalies sit against the boards on opposite sides of the zone, between the circles and the blue line. A cone is placed in line with the faceoff dots, halfway between the top of the circle and the blue line.\nOn the coach's whistle, 3 players from each line skate around the outside of the faceoff circle, starting on the inside and going around toward the boards (inside out) using crossovers, come back to the cone and make a tight turn into the zone. The coach dumps a puck in and the two groups battle for it, playing 3 vs 3. Each team attacks the net on the opposite side. Players always return to their own line (their team).\nVariations: 1) Forwards the whole way. 2) Forwards, pivot to backwards at the bottom of the circle, then pivot back to forwards at the cone. 3) Backwards the whole way.",
+ "objs": [
+  {
+   "t": "net",
+   "x": 50,
+   "y": 39.1,
+   "dir": "down"
+  },
+  {
+   "t": "goalie",
+   "x": 50,
+   "y": 36.5,
+   "c": "#111111"
+  },
+  {
+   "t": "net",
+   "x": 50,
+   "y": -39.1,
+   "dir": "up"
+  },
+  {
+   "t": "goalie",
+   "x": 50,
+   "y": -36.5,
+   "c": "#111111"
+  },
+  {
+   "t": "player",
+   "x": 78.6,
+   "y": 22,
+   "label": "F",
+   "c": "#111111"
+  },
+  {
+   "t": "player",
+   "x": 82.5,
+   "y": 22,
+   "label": "F",
+   "c": "#111111"
+  },
+  {
+   "t": "player",
+   "x": 86.4,
+   "y": 22,
+   "label": "F",
+   "c": "#111111"
+  },
+  {
+   "t": "player",
+   "x": 90.3,
+   "y": 22,
+   "label": "F",
+   "c": "#111111"
+  },
+  {
+   "t": "player",
+   "x": 94.2,
+   "y": 22,
+   "label": "F",
+   "c": "#111111"
+  },
+  {
+   "t": "player",
+   "x": 98.1,
+   "y": 22,
+   "label": "F",
+   "c": "#111111"
+  },
+  {
+   "t": "cone",
+   "x": 60.5,
+   "y": 22
+  },
+  {
+   "t": "skate",
+   "c": "#111111",
+   "pts": [
+    {
+     "x": 76,
+     "y": 22
+    },
+    {
+     "x": 66,
+     "y": 17
+    },
+    {
+     "x": 50,
+     "y": 9.5
+    },
+    {
+     "x": 39.1,
+     "y": 8.0
+    },
+    {
+     "x": 31.0,
+     "y": 5.8
+    },
+    {
+     "x": 19.5,
+     "y": 10.5
+    },
+    {
+     "x": 14.8,
+     "y": 22.0
+    },
+    {
+     "x": 19.5,
+     "y": 33.5
+    },
+    {
+     "x": 31.0,
+     "y": 38.2
+    },
+    {
+     "x": 36.5,
+     "y": 37.2
+    },
+    {
+     "x": 47,
+     "y": 32.3
+    },
+    {
+     "x": 56.5,
+     "y": 27.4
+    },
+    {
+     "x": 62.3,
+     "y": 25.6
+    },
+    {
+     "x": 64.6,
+     "y": 22
+    },
+    {
+     "x": 62,
+     "y": 18.5
+    },
+    {
+     "x": 55,
+     "y": 15
+    },
+    {
+     "x": 44,
+     "y": 5
+    }
+   ]
+  },
+  {
+   "t": "player",
+   "x": 78.6,
+   "y": -22,
+   "label": "F",
+   "c": "#f47c20"
+  },
+  {
+   "t": "player",
+   "x": 82.5,
+   "y": -22,
+   "label": "F",
+   "c": "#f47c20"
+  },
+  {
+   "t": "player",
+   "x": 86.4,
+   "y": -22,
+   "label": "F",
+   "c": "#f47c20"
+  },
+  {
+   "t": "player",
+   "x": 90.3,
+   "y": -22,
+   "label": "F",
+   "c": "#f47c20"
+  },
+  {
+   "t": "player",
+   "x": 94.2,
+   "y": -22,
+   "label": "F",
+   "c": "#f47c20"
+  },
+  {
+   "t": "player",
+   "x": 98.1,
+   "y": -22,
+   "label": "F",
+   "c": "#f47c20"
+  },
+  {
+   "t": "cone",
+   "x": 60.5,
+   "y": -22
+  },
+  {
+   "t": "skate",
+   "c": "#f47c20",
+   "pts": [
+    {
+     "x": 76,
+     "y": -22
+    },
+    {
+     "x": 66,
+     "y": -17
+    },
+    {
+     "x": 50,
+     "y": -9.5
+    },
+    {
+     "x": 39.1,
+     "y": -8.0
+    },
+    {
+     "x": 31.0,
+     "y": -5.8
+    },
+    {
+     "x": 19.5,
+     "y": -10.5
+    },
+    {
+     "x": 14.8,
+     "y": -22.0
+    },
+    {
+     "x": 19.5,
+     "y": -33.5
+    },
+    {
+     "x": 31.0,
+     "y": -38.2
+    },
+    {
+     "x": 36.5,
+     "y": -37.2
+    },
+    {
+     "x": 47,
+     "y": -32.3
+    },
+    {
+     "x": 56.5,
+     "y": -27.4
+    },
+    {
+     "x": 62.3,
+     "y": -25.6
+    },
+    {
+     "x": 64.6,
+     "y": -22
+    },
+    {
+     "x": 62,
+     "y": -18.5
+    },
+    {
+     "x": 55,
+     "y": -15
+    },
+    {
+     "x": 44,
+     "y": -5
+    }
+   ]
+  },
+  {
+   "t": "coach",
+   "x": 84,
+   "y": 0
+  },
+  {
+   "t": "pucks",
+   "x": 87.5,
+   "y": -1.5
+  },
+  {
+   "t": "puck",
+   "x": 40,
+   "y": 0
+  },
+  {
+   "t": "pass",
+   "c": "#111111",
+   "pts": [
+    {
+     "x": 81.5,
+     "y": 0
+    },
+    {
+     "x": 42,
+     "y": 0
+    }
+   ]
+  }
+ ]
+}
