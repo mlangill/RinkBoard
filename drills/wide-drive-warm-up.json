@@ -1,0 +1,263 @@
+{
+ "app": "RinkBoard",
+ "version": 1,
+ "name": "Wide Drive Warm Up",
+ "rink": "full",
+ "notes": "Red takes a stride and passes to green. Green steps out with the puck, takes the centre lane and tries to drag the defender (coach) to the middle, then passes to red at the blue line.\nRed drives wide, then cuts to the net and shoots low for a rebound; green follows to the net to get it. Run from all four corners.",
+ "objs": [
+  {
+   "t": "net",
+   "x": 11,
+   "y": 0,
+   "dir": "right"
+  },
+  {
+   "t": "goalie",
+   "x": 13.6,
+   "y": 0,
+   "c": "#111111"
+  },
+  {
+   "t": "net",
+   "x": 189,
+   "y": 0,
+   "dir": "left"
+  },
+  {
+   "t": "goalie",
+   "x": 186.4,
+   "y": 0,
+   "c": "#111111"
+  },
+  {
+   "t": "player",
+   "x": 37,
+   "y": 39,
+   "label": "",
+   "c": "#d8352f"
+  },
+  {
+   "t": "player",
+   "x": 44,
+   "y": 39,
+   "label": "",
+   "c": "#d8352f"
+  },
+  {
+   "t": "player",
+   "x": 51,
+   "y": 39,
+   "label": "",
+   "c": "#d8352f"
+  },
+  {
+   "t": "player",
+   "x": 153,
+   "y": 39,
+   "label": "",
+   "c": "#3dbb4a"
+  },
+  {
+   "t": "player",
+   "x": 160,
+   "y": 39,
+   "label": "",
+   "c": "#3dbb4a"
+  },
+  {
+   "t": "player",
+   "x": 167,
+   "y": 39,
+   "label": "",
+   "c": "#3dbb4a"
+  },
+  {
+   "t": "player",
+   "x": 33,
+   "y": -38.5,
+   "label": "",
+   "c": "#3dbb4a"
+  },
+  {
+   "t": "player",
+   "x": 40,
+   "y": -38.5,
+   "label": "",
+   "c": "#3dbb4a"
+  },
+  {
+   "t": "player",
+   "x": 47,
+   "y": -38.5,
+   "label": "",
+   "c": "#3dbb4a"
+  },
+  {
+   "t": "player",
+   "x": 154,
+   "y": -38,
+   "label": "",
+   "c": "#d8352f"
+  },
+  {
+   "t": "player",
+   "x": 161,
+   "y": -38,
+   "label": "",
+   "c": "#d8352f"
+  },
+  {
+   "t": "player",
+   "x": 168,
+   "y": -38,
+   "label": "",
+   "c": "#d8352f"
+  },
+  {
+   "t": "coach",
+   "x": 66,
+   "y": 21.5
+  },
+  {
+   "t": "coach",
+   "x": 135.5,
+   "y": -20.5
+  },
+  {
+   "t": "carry",
+   "c": "#d8352f",
+   "pts": [
+    {
+     "x": 51,
+     "y": 36
+    },
+    {
+     "x": 52,
+     "y": 26
+    }
+   ]
+  },
+  {
+   "t": "pass",
+   "c": "#d8352f",
+   "pts": [
+    {
+     "x": 52,
+     "y": 23.5
+    },
+    {
+     "x": 48,
+     "y": -35
+    }
+   ]
+  },
+  {
+   "t": "carry",
+   "c": "#3dbb4a",
+   "pts": [
+    {
+     "x": 46,
+     "y": -35
+    },
+    {
+     "x": 42,
+     "y": -17
+    },
+    {
+     "x": 59,
+     "y": -11
+    },
+    {
+     "x": 115,
+     "y": -4
+    }
+   ]
+  },
+  {
+   "t": "pass",
+   "c": "#3dbb4a",
+   "pts": [
+    {
+     "x": 117,
+     "y": -6
+    },
+    {
+     "x": 130,
+     "y": -35
+    }
+   ]
+  },
+  {
+   "t": "skate",
+   "c": "#d8352f",
+   "pts": [
+    {
+     "x": 54,
+     "y": 22
+    },
+    {
+     "x": 58,
+     "y": -18
+    },
+    {
+     "x": 82,
+     "y": -30
+    },
+    {
+     "x": 128,
+     "y": -37
+    }
+   ]
+  },
+  {
+   "t": "carry",
+   "c": "#d8352f",
+   "pts": [
+    {
+     "x": 133,
+     "y": -35
+    },
+    {
+     "x": 158,
+     "y": -27
+    },
+    {
+     "x": 181,
+     "y": -12
+    }
+   ]
+  },
+  {
+   "t": "shot",
+   "c": "#d8352f",
+   "pts": [
+    {
+     "x": 182,
+     "y": -10
+    },
+    {
+     "x": 186,
+     "y": -3.5
+    }
+   ]
+  },
+  {
+   "t": "skate",
+   "c": "#3dbb4a",
+   "pts": [
+    {
+     "x": 121,
+     "y": -5
+    },
+    {
+     "x": 160,
+     "y": -2
+    },
+    {
+     "x": 184,
+     "y": -0.5
+    }
+   ]
+  }
+ ]
+}

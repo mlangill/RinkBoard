@@ -1,0 +1,257 @@
+{
+ "app": "RinkBoard",
+ "version": 1,
+ "name": "2 On 2 X 2",
+ "rink": "full",
+ "notes": "Develops D gap control through two back-to-back 2 on 2 rushes. Two D start at the top of the far circles; forwards wait in pairs in the neutral zone with pucks.\nOn the whistle, the first two forwards skate to the top of the circle, exchange the puck and turn up ice to attack, while the D jump up ice to set their gap. Play the 2 on 2 to the net. Then, on the next whistle, the same D gap up again against the next pair (F2). After the second rush, a new D pair starts from the other end.\n(D take away ice early and match the attackers' speed; D move up ice after a breakout pass so they are in position to gap up.)",
+ "objs": [
+  {
+   "t": "net",
+   "x": 11,
+   "y": 0,
+   "dir": "right"
+  },
+  {
+   "t": "goalie",
+   "x": 13.6,
+   "y": 0,
+   "c": "#2a59a8"
+  },
+  {
+   "t": "net",
+   "x": 189,
+   "y": 0,
+   "dir": "left"
+  },
+  {
+   "t": "goalie",
+   "x": 186.4,
+   "y": 0,
+   "c": "#d8352f"
+  },
+  {
+   "t": "player",
+   "x": 86,
+   "y": 39,
+   "label": "F1",
+   "c": "#2a59a8"
+  },
+  {
+   "t": "player",
+   "x": 107,
+   "y": 38.5,
+   "label": "F2",
+   "c": "#2a59a8"
+  },
+  {
+   "t": "player",
+   "x": 85,
+   "y": -38.5,
+   "label": "F1",
+   "c": "#2a59a8"
+  },
+  {
+   "t": "player",
+   "x": 107,
+   "y": -38.5,
+   "label": "F2",
+   "c": "#2a59a8"
+  },
+  {
+   "t": "pucks",
+   "x": 81,
+   "y": 40
+  },
+  {
+   "t": "pucks",
+   "x": 111,
+   "y": 40
+  },
+  {
+   "t": "pucks",
+   "x": 80,
+   "y": -40
+  },
+  {
+   "t": "pucks",
+   "x": 112,
+   "y": -40
+  },
+  {
+   "t": "player",
+   "x": 148,
+   "y": 21.3,
+   "label": "D",
+   "c": "#d8352f"
+  },
+  {
+   "t": "player",
+   "x": 148,
+   "y": -21.3,
+   "label": "D",
+   "c": "#d8352f"
+  },
+  {
+   "t": "skate",
+   "c": "#2a59a8",
+   "pts": [
+    {
+     "x": 84,
+     "y": 36.5
+    },
+    {
+     "x": 70,
+     "y": 26
+    },
+    {
+     "x": 57,
+     "y": 9
+    }
+   ]
+  },
+  {
+   "t": "carry",
+   "c": "#2a59a8",
+   "pts": [
+    {
+     "x": 82,
+     "y": -36
+    },
+    {
+     "x": 62,
+     "y": -25
+    },
+    {
+     "x": 54,
+     "y": 0
+    },
+    {
+     "x": 55,
+     "y": 6
+    }
+   ]
+  },
+  {
+   "t": "pass",
+   "c": "#2a59a8",
+   "pts": [
+    {
+     "x": 66,
+     "y": 8
+    },
+    {
+     "x": 58.5,
+     "y": 8.3
+    }
+   ]
+  },
+  {
+   "t": "skate",
+   "c": "#2a59a8",
+   "pts": [
+    {
+     "x": 66,
+     "y": 9.5
+    },
+    {
+     "x": 85,
+     "y": 22
+    },
+    {
+     "x": 106,
+     "y": 27
+    }
+   ]
+  },
+  {
+   "t": "carry",
+   "c": "#2a59a8",
+   "pts": [
+    {
+     "x": 56,
+     "y": 4
+    },
+    {
+     "x": 70,
+     "y": -12
+    },
+    {
+     "x": 96,
+     "y": -27
+    }
+   ]
+  },
+  {
+   "t": "skate",
+   "c": "#d8352f",
+   "pts": [
+    {
+     "x": 145.5,
+     "y": 22
+    },
+    {
+     "x": 118,
+     "y": 23
+    },
+    {
+     "x": 94,
+     "y": 15
+    }
+   ]
+  },
+  {
+   "t": "back",
+   "c": "#d8352f",
+   "pts": [
+    {
+     "x": 92,
+     "y": 11
+    },
+    {
+     "x": 104,
+     "y": 4
+    },
+    {
+     "x": 115,
+     "y": 2
+    }
+   ]
+  },
+  {
+   "t": "skate",
+   "c": "#d8352f",
+   "pts": [
+    {
+     "x": 145.5,
+     "y": -22.5
+    },
+    {
+     "x": 118,
+     "y": -24
+    },
+    {
+     "x": 91,
+     "y": -16
+    }
+   ]
+  },
+  {
+   "t": "back",
+   "c": "#d8352f",
+   "pts": [
+    {
+     "x": 92,
+     "y": -13
+    },
+    {
+     "x": 103,
+     "y": -15
+    },
+    {
+     "x": 112,
+     "y": -15.5
+    }
+   ]
+  }
+ ]
+}

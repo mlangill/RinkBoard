@@ -1,0 +1,225 @@
+{
+ "app": "RinkBoard",
+ "version": 1,
+ "name": "Gretzky Coffey Game",
+ "rink": "zone",
+ "notes": "A small area game in one zone with 8 players. Each team has 3 players who can go anywhere. One team also has a \"Gretzky\" who must stay behind the goal line; the other has a \"Coffey\" who must stay inside the blue line, above the circles. Nobody can check the Gretzky or the Coffey.\nTo go on offence, a team must first pass to its Gretzky or Coffey. Switch roles halfway through and keep score.\nVariations: 2 vs 2 in the middle; one or two Gretzkys/Coffeys; limit how long a player can hold the puck.",
+ "objs": [
+  {
+   "t": "net",
+   "x": 11,
+   "y": 0,
+   "dir": "right"
+  },
+  {
+   "t": "goalie",
+   "x": 13.6,
+   "y": 0,
+   "c": "#111111"
+  },
+  {
+   "t": "player",
+   "x": 5,
+   "y": 0,
+   "label": "F",
+   "c": "#2a59a8"
+  },
+  {
+   "t": "player",
+   "x": 22.5,
+   "y": 3.4,
+   "label": "X",
+   "c": "#d8352f"
+  },
+  {
+   "t": "player",
+   "x": 40.3,
+   "y": 15.4,
+   "label": "X",
+   "c": "#d8352f"
+  },
+  {
+   "t": "player",
+   "x": 45.2,
+   "y": -17.1,
+   "label": "X",
+   "c": "#d8352f"
+  },
+  {
+   "t": "player",
+   "x": 25,
+   "y": 0,
+   "label": "",
+   "c": "#2a59a8"
+  },
+  {
+   "t": "player",
+   "x": 30.6,
+   "y": 10.6,
+   "label": "",
+   "c": "#2a59a8"
+  },
+  {
+   "t": "player",
+   "x": 45.5,
+   "y": -1.4,
+   "label": "",
+   "c": "#2a59a8"
+  },
+  {
+   "t": "player",
+   "x": 69,
+   "y": 1,
+   "label": "D",
+   "c": "#d8352f"
+  },
+  {
+   "t": "text",
+   "x": 5,
+   "y": -9,
+   "label": "Gretzky",
+   "c": "#2a59a8"
+  },
+  {
+   "t": "text",
+   "x": 69,
+   "y": -9,
+   "label": "Coffey",
+   "c": "#d8352f"
+  },
+  {
+   "t": "skate",
+   "c": "#2a59a8",
+   "pts": [
+    {
+     "x": 5,
+     "y": 3
+    },
+    {
+     "x": 5,
+     "y": 20
+    }
+   ]
+  },
+  {
+   "t": "skate",
+   "c": "#2a59a8",
+   "pts": [
+    {
+     "x": 5,
+     "y": -3
+    },
+    {
+     "x": 5,
+     "y": -20
+    }
+   ]
+  },
+  {
+   "t": "skate",
+   "c": "#d8352f",
+   "pts": [
+    {
+     "x": 69,
+     "y": 4
+    },
+    {
+     "x": 69,
+     "y": 30
+    }
+   ]
+  },
+  {
+   "t": "skate",
+   "c": "#d8352f",
+   "pts": [
+    {
+     "x": 69,
+     "y": -2
+    },
+    {
+     "x": 69,
+     "y": -28
+    }
+   ]
+  },
+  {
+   "t": "skate",
+   "c": "#d8352f",
+   "pts": [
+    {
+     "x": 24,
+     "y": 6
+    },
+    {
+     "x": 29,
+     "y": -8
+    },
+    {
+     "x": 24,
+     "y": -14
+    }
+   ]
+  },
+  {
+   "t": "skate",
+   "c": "#d8352f",
+   "pts": [
+    {
+     "x": 42.5,
+     "y": 13
+    },
+    {
+     "x": 41,
+     "y": 4
+    },
+    {
+     "x": 38.5,
+     "y": -1
+    }
+   ]
+  },
+  {
+   "t": "pass",
+   "c": "#d8352f",
+   "pts": [
+    {
+     "x": 66,
+     "y": -1.5
+    },
+    {
+     "x": 47.5,
+     "y": -15
+    }
+   ]
+  },
+  {
+   "t": "pass",
+   "c": "#d8352f",
+   "pts": [
+    {
+     "x": 43,
+     "y": -15
+    },
+    {
+     "x": 26,
+     "y": -14
+    }
+   ]
+  },
+  {
+   "t": "pass",
+   "c": "#d8352f",
+   "pts": [
+    {
+     "x": 26,
+     "y": -12
+    },
+    {
+     "x": 36,
+     "y": -2
+    }
+   ]
+  }
+ ]
+}

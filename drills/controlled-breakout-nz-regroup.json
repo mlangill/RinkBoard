@@ -1,0 +1,334 @@
+{
+ "app": "RinkBoard",
+ "version": 1,
+ "name": "Controlled Breakout And NZ Re-Group",
+ "rink": "full",
+ "notes": "The coach dumps a puck in to start the breakout. One opponent (X) backchecks to put pressure on, then stops once the team has possession and starts the breakout.\nAfter exiting the zone, the forwards regroup in the neutral zone with a new D pair (pass back to the D, D-to-D), then attack back into the zone 5 vs 2. After the regroup, the next group gets ready to go. A coach can work with the goalie in the other end.",
+ "objs": [
+  {
+   "t": "net",
+   "x": 11,
+   "y": 0,
+   "dir": "right"
+  },
+  {
+   "t": "goalie",
+   "x": 13.6,
+   "y": 0,
+   "c": "#111111"
+  },
+  {
+   "t": "net",
+   "x": 189,
+   "y": 0,
+   "dir": "left"
+  },
+  {
+   "t": "goalie",
+   "x": 186.4,
+   "y": 0,
+   "c": "#111111"
+  },
+  {
+   "t": "coach",
+   "x": 181,
+   "y": -2
+  },
+  {
+   "t": "pucks",
+   "x": 178,
+   "y": -5
+  },
+  {
+   "t": "player",
+   "x": 46,
+   "y": 38,
+   "label": "F3",
+   "c": "#2a59a8"
+  },
+  {
+   "t": "player",
+   "x": 94,
+   "y": 37.5,
+   "label": "F3",
+   "c": "#2a59a8"
+  },
+  {
+   "t": "player",
+   "x": 93.5,
+   "y": 27.5,
+   "label": "F1",
+   "c": "#2a59a8"
+  },
+  {
+   "t": "player",
+   "x": 66,
+   "y": 19.4,
+   "label": "D",
+   "c": "#d8352f"
+  },
+  {
+   "t": "player",
+   "x": 123,
+   "y": 19.4,
+   "label": "D",
+   "c": "#d8352f"
+  },
+  {
+   "t": "player",
+   "x": 28.4,
+   "y": 7.4,
+   "label": "F2",
+   "c": "#2a59a8"
+  },
+  {
+   "t": "player",
+   "x": 93.5,
+   "y": -4.3,
+   "label": "F2",
+   "c": "#2a59a8"
+  },
+  {
+   "t": "player",
+   "x": 5,
+   "y": -16,
+   "label": "D",
+   "c": "#d8352f"
+  },
+  {
+   "t": "player",
+   "x": 43.7,
+   "y": -15.7,
+   "label": "F1",
+   "c": "#2a59a8"
+  },
+  {
+   "t": "player",
+   "x": 67.7,
+   "y": -21.3,
+   "label": "D",
+   "c": "#d8352f"
+  },
+  {
+   "t": "player",
+   "x": 123,
+   "y": -20.5,
+   "label": "D",
+   "c": "#d8352f"
+  },
+  {
+   "t": "player",
+   "x": 103.7,
+   "y": -29,
+   "label": "X",
+   "c": "#f47c20"
+  },
+  {
+   "t": "player",
+   "x": 96.3,
+   "y": -33.5,
+   "label": "F1",
+   "c": "#2a59a8"
+  },
+  {
+   "t": "coach",
+   "x": 103.3,
+   "y": -38.5
+  },
+  {
+   "t": "pucks",
+   "x": 107,
+   "y": -39.5
+  },
+  {
+   "t": "pass",
+   "c": "#111111",
+   "pts": [
+    {
+     "x": 100,
+     "y": -38
+    },
+    {
+     "x": 7,
+     "y": -19
+    }
+   ]
+  },
+  {
+   "t": "skate",
+   "c": "#f47c20",
+   "pts": [
+    {
+     "x": 101,
+     "y": -29.5
+    },
+    {
+     "x": 60,
+     "y": -28
+    },
+    {
+     "x": 15,
+     "y": -24
+    }
+   ]
+  },
+  {
+   "t": "carry",
+   "c": "#111111",
+   "pts": [
+    {
+     "x": 5,
+     "y": -13
+    },
+    {
+     "x": 7,
+     "y": 0
+    },
+    {
+     "x": 14,
+     "y": 11
+    }
+   ]
+  },
+  {
+   "t": "pass",
+   "c": "#111111",
+   "pts": [
+    {
+     "x": 17,
+     "y": 12.5
+    },
+    {
+     "x": 43,
+     "y": 36.5
+    }
+   ]
+  },
+  {
+   "t": "skate",
+   "c": "#2a59a8",
+   "pts": [
+    {
+     "x": 31,
+     "y": 10.5
+    },
+    {
+     "x": 45,
+     "y": 20
+    },
+    {
+     "x": 58,
+     "y": 23
+    }
+   ]
+  },
+  {
+   "t": "carry",
+   "c": "#2a59a8",
+   "pts": [
+    {
+     "x": 49,
+     "y": 38
+    },
+    {
+     "x": 75,
+     "y": 38.5
+    },
+    {
+     "x": 92,
+     "y": 34
+    }
+   ]
+  },
+  {
+   "t": "skate",
+   "c": "#2a59a8",
+   "pts": [
+    {
+     "x": 46,
+     "y": -16.5
+    },
+    {
+     "x": 60,
+     "y": -18
+    },
+    {
+     "x": 100,
+     "y": -17
+    },
+    {
+     "x": 110,
+     "y": -10
+    },
+    {
+     "x": 105,
+     "y": 24
+    }
+   ]
+  },
+  {
+   "t": "pass",
+   "c": "#2a59a8",
+   "pts": [
+    {
+     "x": 96,
+     "y": 26
+    },
+    {
+     "x": 120,
+     "y": 19.5
+    }
+   ]
+  },
+  {
+   "t": "pass",
+   "c": "#d8352f",
+   "pts": [
+    {
+     "x": 124,
+     "y": 16.5
+    },
+    {
+     "x": 124,
+     "y": -17.5
+    }
+   ]
+  },
+  {
+   "t": "skate",
+   "c": "#d8352f",
+   "pts": [
+    {
+     "x": 64,
+     "y": 19
+    },
+    {
+     "x": 30,
+     "y": 18
+    },
+    {
+     "x": 8,
+     "y": 23
+    }
+   ]
+  },
+  {
+   "t": "skate",
+   "c": "#d8352f",
+   "pts": [
+    {
+     "x": 65,
+     "y": -22
+    },
+    {
+     "x": 35,
+     "y": -20
+    },
+    {
+     "x": 10,
+     "y": -23
+    }
+   ]
+  }
+ ]
+}

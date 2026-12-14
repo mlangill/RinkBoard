@@ -231,6 +231,80 @@
     "edges",
     "tight turns"
    ]
+  },
+  {
+   "file": "1v1-full-ice-double-shot.json",
+   "name": "1v1 Full Ice - Double Shot",
+   "rink": "full",
+   "tags": [
+    "1 on 1",
+    "shooting",
+    "full ice",
+    "transition"
+   ]
+  },
+  {
+   "file": "low-and-slow.json",
+   "name": "Low and Slow",
+   "rink": "full",
+   "tags": [
+    "breakout",
+    "2 on 0",
+    "full ice"
+   ]
+  },
+  {
+   "file": "wide-drive-warm-up.json",
+   "name": "Wide Drive Warm Up",
+   "rink": "full",
+   "tags": [
+    "warm-up",
+    "net drive",
+    "passing",
+    "full ice"
+   ]
+  },
+  {
+   "file": "2-on-2-x-2.json",
+   "name": "2 On 2 X 2",
+   "rink": "full",
+   "tags": [
+    "gap control",
+    "2 on 2",
+    "D",
+    "full ice"
+   ]
+  },
+  {
+   "file": "belfry-outside-in-shooting.json",
+   "name": "Belfry - Outside In Shooting",
+   "rink": "zone",
+   "tags": [
+    "shooting",
+    "passing",
+    "offensive zone"
+   ]
+  },
+  {
+   "file": "gretzky-coffey-game.json",
+   "name": "Gretzky Coffey Game",
+   "rink": "zone",
+   "tags": [
+    "small game",
+    "3 on 3",
+    "passing"
+   ]
+  },
+  {
+   "file": "controlled-breakout-nz-regroup.json",
+   "name": "Controlled Breakout And NZ Re-Group",
+   "rink": "full",
+   "tags": [
+    "breakout",
+    "regroup",
+    "5 on 2",
+    "full ice"
+   ]
   }
  ]
 }

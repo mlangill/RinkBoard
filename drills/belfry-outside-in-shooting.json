@@ -1,0 +1,222 @@
+{
+ "app": "RinkBoard",
+ "version": 1,
+ "name": "Belfry - Outside In Shooting",
+ "rink": "zone",
+ "notes": "Mark two lines on the ice inside the faceoff dots to show the interior scoring area. Three players enter the zone together from the outside lanes; the coach at the blue line passes a puck to an outside player to start.\nThe trio works the puck from the outside in, using any passing or weaving combination (including give-and-gos), until a player attacks the interior with speed and shoots.\n(Everything funnels to the middle; a clear change of speed when cutting inside; follow your pass to get it back.)",
+ "objs": [
+  {
+   "t": "net",
+   "x": 11,
+   "y": 0,
+   "dir": "right"
+  },
+  {
+   "t": "goalie",
+   "x": 13.6,
+   "y": 0,
+   "c": "#111111"
+  },
+  {
+   "t": "stick",
+   "x": 22,
+   "y": 13,
+   "a": 0
+  },
+  {
+   "t": "stick",
+   "x": 22,
+   "y": -13,
+   "a": 0
+  },
+  {
+   "t": "stick",
+   "x": 34,
+   "y": 13,
+   "a": 0
+  },
+  {
+   "t": "stick",
+   "x": 34,
+   "y": -13,
+   "a": 0
+  },
+  {
+   "t": "stick",
+   "x": 46,
+   "y": 13,
+   "a": 0
+  },
+  {
+   "t": "stick",
+   "x": 46,
+   "y": -13,
+   "a": 0
+  },
+  {
+   "t": "stick",
+   "x": 58,
+   "y": 13,
+   "a": 0
+  },
+  {
+   "t": "stick",
+   "x": 58,
+   "y": -13,
+   "a": 0
+  },
+  {
+   "t": "stick",
+   "x": 70,
+   "y": 13,
+   "a": 0
+  },
+  {
+   "t": "stick",
+   "x": 70,
+   "y": -13,
+   "a": 0
+  },
+  {
+   "t": "player",
+   "x": 10,
+   "y": -27,
+   "label": "",
+   "c": "#d8352f"
+  },
+  {
+   "t": "player",
+   "x": 20,
+   "y": 1.5,
+   "label": "",
+   "c": "#d8352f"
+  },
+  {
+   "t": "player",
+   "x": 36,
+   "y": 28.5,
+   "label": "",
+   "c": "#d8352f"
+  },
+  {
+   "t": "player",
+   "x": 77,
+   "y": 32,
+   "label": "",
+   "c": "#d8352f"
+  },
+  {
+   "t": "player",
+   "x": 77,
+   "y": 16.5,
+   "label": "",
+   "c": "#d8352f"
+  },
+  {
+   "t": "player",
+   "x": 77,
+   "y": -16,
+   "label": "",
+   "c": "#d8352f"
+  },
+  {
+   "t": "player",
+   "x": 77,
+   "y": -30,
+   "label": "",
+   "c": "#d8352f"
+  },
+  {
+   "t": "coach",
+   "x": 77,
+   "y": 1
+  },
+  {
+   "t": "pucks",
+   "x": 79,
+   "y": 4
+  },
+  {
+   "t": "carry",
+   "c": "#d8352f",
+   "pts": [
+    {
+     "x": 12,
+     "y": -29
+    },
+    {
+     "x": 20,
+     "y": -36
+    },
+    {
+     "x": 27,
+     "y": -39
+    }
+   ]
+  },
+  {
+   "t": "pass",
+   "c": "#d8352f",
+   "pts": [
+    {
+     "x": 28,
+     "y": -38
+    },
+    {
+     "x": 50,
+     "y": -4
+    }
+   ]
+  },
+  {
+   "t": "skate",
+   "c": "#d8352f",
+   "pts": [
+    {
+     "x": 29,
+     "y": -36
+    },
+    {
+     "x": 40,
+     "y": -37
+    },
+    {
+     "x": 37,
+     "y": -23
+    }
+   ]
+  },
+  {
+   "t": "skate",
+   "c": "#d8352f",
+   "pts": [
+    {
+     "x": 39,
+     "y": 26
+    },
+    {
+     "x": 57,
+     "y": 25
+    },
+    {
+     "x": 51,
+     "y": -1.5
+    }
+   ]
+  },
+  {
+   "t": "shot",
+   "c": "#d8352f",
+   "pts": [
+    {
+     "x": 48,
+     "y": -2
+    },
+    {
+     "x": 16.5,
+     "y": -0.5
+    }
+   ]
+  }
+ ]
+}
