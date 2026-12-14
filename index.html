@@ -118,7 +118,7 @@ aside label{font-weight:600;font-size:14px}
 
 <section id="lib" class="hide"><div class="page">
   <h2>Drill library</h2>
-  <p class="sub">Shared drills. Open one to make your own copy, or add it straight to your practice plan.</p>
+  <p class="sub">Shared drills. Open one to make your own copy, or add it straight to your practice plan. <span id="libCount"></span></p>
   <div class="tools"><input id="libQ" placeholder="Search drills" aria-label="Search drills"><select id="libR" aria-label="Rink"><option value="">All ice</option><option value="quarter">Quarter ice</option><option value="zone">Half ice</option><option value="full">Full ice</option></select></div>
   <div id="libList" class="grid"></div>
 </div></section>
@@ -433,20 +433,25 @@ $('mineQ').oninput=renderMine;
 let lib=null,libErr='';
 async function loadLib(){
   if(lib||libErr)return;
-  try{const r=await fetch('drills/index.json',{cache:'no-cache'});if(!r.ok)throw 0;const idx=await r.json();
+  try{const r=await fetch('drills/index.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const idx=await r.json();
     lib=(idx.drills||[]).map(e=>({file:String(e.file),name:String(e.name||''),rink:String(e.rink||'zone'),tags:(e.tags||[]).map(String),d:null}));}
   catch(e){libErr='The drill library couldn’t load. It works when RinkBoard is opened from its website.';}
 }
-async function getLibDrill(e){if(e.d)return e.d;const r=await fetch(e.file,{cache:'no-cache'});e.d=migrate(await r.json());return e.d;}
+async function getLibDrill(e){if(e.d)return e.d;const r=await fetch(e.file+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;e.d=migrate(await r.json());return e.d;}
+let libRun=0;
 async function renderLib(){
-  const list=$('libList');if(!lib&&!libErr)list.innerHTML='<div class="empty">Loading the library…</div>';
+  const run=++libRun;const list=$('libList');if(!lib&&!libErr)list.innerHTML='<div class="empty">Loading the library…</div>';
   await loadLib();list.innerHTML='';
   if(libErr){list.innerHTML='<div class="empty">'+esc(libErr)+'</div>';return;}
   const q=$('libQ').value.trim().toLowerCase(),rf=$('libR').value;
   const items=lib.filter(e=>(!rf||e.rink===rf)&&(!q||(e.name+' '+e.tags.join(' ')).toLowerCase().includes(q)));
   if(!items.length){list.innerHTML='<div class="empty">No drills match.</div>';return;}
-  for(const e of items){
-    let d;try{d=await getLibDrill(e);}catch(x){continue;}
+  const ds=await Promise.all(items.map(e=>getLibDrill(e).catch(()=>null)));
+  if(run!==libRun)return;
+  const bad=ds.filter(d=>!d).length;
+  $('libCount').textContent=items.length+' drills'+(bad?' ('+bad+' couldn’t load)':'')+'.';
+  for(let n=0;n<items.length;n++){
+    const e=items[n],d=ds[n];if(!d)continue;
     list.appendChild(card(d,RINKNAME[d.rink]+(e.tags.length?' · '+e.tags.join(', '):''),[
       ['Open a copy',()=>{loadIntoEditor(d,null);toast('Opened a copy of “'+d.name+'”.');}],
       ['Add to practice plan',()=>{plan.items.push({drill:migrate(d),num:'',note:''});savePlan();toast('Added to practice plan.');},true]
