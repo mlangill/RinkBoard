@@ -169,9 +169,9 @@ const APP='RinkBoard',FORMAT=1;
 const RED='#d8352f',BLUE='#2a59a8',CREASE='#bfe0f5',ORANGE='#f47c20';
 const COLORS=['#111111',ORANGE,'#3dbb4a','#2a59a8','#d8352f'];
 const H=42.5,R=28;
-const KNOWN=new Set(['skate','back','carry','pass','shot','player','goalie','coach','cone','net','puck','pucks','text','tire','bumper','stick','pivot']);
+const KNOWN=new Set(['skate','back','carry','pass','shot','player','goalie','coach','cone','net','puck','pucks','text','tire','bumper','dangler','stick','pivot']);
 const LINES=[['skate','Skate','M2 9 H22'],['back','Backwards','M3 9 a2.5 2.5 0 0 1 5 0 m-2.5 0 a2.5 2.5 0 0 0 5 0 m-2.5 0 a2.5 2.5 0 0 1 5 0 m-2.5 0 a2.5 2.5 0 0 0 5 0 m-2.5 0 a2.5 2.5 0 0 1 5 0'],['carry','Puck carry','M2 9 q2.5-5 5 0 t5 0 t5 0 t5 0'],['pass','Pass','M2 9 H22'],['shot','Shot','M2 7 H22 M2 11 H22']];
-const THINGS=[['player','Player'],['goalie','Goalie'],['coach','Coach'],['cone','Cone'],['net','Net'],['puck','Puck'],['pucks','Pucks'],['tire','Tire'],['bumper','Bumper'],['pivot','Pivot'],['text','Text']];
+const THINGS=[['player','Player'],['goalie','Goalie'],['coach','Coach'],['cone','Cone'],['net','Net'],['puck','Puck'],['pucks','Pucks'],['tire','Tire'],['bumper','Bumper'],['dangler','Dangler'],['pivot','Pivot'],['text','Text']];
 const RINKNAME={quarter:'Quarter ice',zone:'Half ice',full:'Full ice'};
 
 /* migrate any drill object (old sketcher data, or older RinkBoard versions) to the current format */
@@ -280,6 +280,7 @@ function drawThing(c,k,b,o){
     case 'text':c.fillStyle=o.c||'#111';c.font='600 '+2.6*k+'px Inter,Arial,sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(o.label||'',p[0],p[1]);break;
     case 'tire':c.beginPath();c.arc(p[0],p[1],2.1*k,0,7);c.fillStyle='#2b2b2b';c.fill();c.beginPath();c.arc(p[0],p[1],1.05*k,0,7);c.fillStyle='#fff';c.fill();break;
     case 'bumper':rotated(()=>{c.beginPath();if(c.roundRect)c.roundRect(-3.5,-.8,7,1.6,.8);else c.rect(-3.5,-.8,7,1.6);c.fillStyle='#2a59a8';c.fill();});break;
+    case 'dangler':rotated(()=>{c.strokeStyle=c.fillStyle=o.c||'#111';c.lineWidth=.3;c.beginPath();c.moveTo(-2.4,0);c.lineTo(2.4,0);c.stroke();for(const x of[-2.4,2.4]){c.beginPath();c.arc(x,0,.6,0,7);c.fill();}});break;
     case 'stick':rotated(()=>{c.fillStyle='#111';c.fillRect(-2.8,-.35,5.6,.7);});break;
     case 'pivot':{c.save();c.translate(p[0],p[1]);c.strokeStyle=o.c||'#111';c.fillStyle=o.c||'#111';c.lineWidth=.35*k;c.beginPath();c.arc(0,0,1.5*k,Math.PI*.15,Math.PI*1.75);c.stroke();
       const ax=1.5*k*Math.cos(Math.PI*1.75),ay=1.5*k*Math.sin(Math.PI*1.75);c.beginPath();c.moveTo(ax+.9*k,ay+.2*k);c.lineTo(ax-.2*k,ay-.9*k);c.lineTo(ax-.3*k,ay+.6*k);c.closePath();c.fill();c.restore();break;}
@@ -324,7 +325,7 @@ function renderOpts(){
   }else if(tool==='text'){
     lab('Text');const i=document.createElement('input');i.id='label';i.style.width='170px';i.value=txt;i.maxLength=40;i.oninput=()=>{txt=i.value;};o.appendChild(i);
   }else if(tool==='net'){lab('Net opens');choice(o,[['right','→','Opens right'],['ur','↗','Opens up-right'],['up','↑','Opens up'],['ul','↖','Opens up-left'],['left','←','Opens left'],['dl','↙','Opens down-left'],['down','↓','Opens down'],['dr','↘','Opens down-right']],netDir,v=>netDir=v);lab('Tap a net to turn it');}
-  else if(tool==='bumper'||tool==='stick'){lab('Angle');choice(o,[[0,'—','Flat'],[90,'|','Upright'],[45,'/','Tilted right'],[135,'\\','Tilted left']],angle,v=>angle=v);}
+  else if(tool==='bumper'||tool==='dangler'||tool==='stick'){lab('Angle');choice(o,[[0,'—','Flat'],[90,'|','Upright'],[45,'/','Tilted right'],[135,'\\','Tilted left']],angle,v=>angle=v);}
   else lab(tool==='move'?'Drag a line or item':tool==='erase'?'Tap a line or item to remove it':tool==='pivot'?'Tap where the player pivots':LINES.some(l=>l[0]===tool)?'Drag on the rink to draw':'Tap the rink to place');
 }
 
@@ -361,7 +362,7 @@ cv.addEventListener('pointerdown',e=>{
     if(tool==='text'){o.c=color;o.label=txt;}
     if(tool==='pivot')o.c=color;
     if(tool==='net')o.dir=netDir;
-    if(tool==='bumper'||tool==='stick')o.a=angle;
+    if(tool==='bumper'||tool==='dangler'||tool==='stick')o.a=angle;
     S.objs.push(o);draw();persist();}
 });
 cv.addEventListener('pointermove',e=>{
