@@ -1,0 +1,217 @@
+{
+ "app": "RinkBoard",
+ "version": 1,
+ "name": "Wall Retrieval",
+ "rink": "quarter",
+ "notes": "Players line up along the blue line, the first player in line with the faceoff dot. A coach rims pucks from the corner.\nThe first player skates up around the cone toward the wall and opens up to face the puck as it is rimmed around, timing it so they are moving up ice as they gather it. They pass to the next player in line, curl back around the cone, call for the puck, take the return pass and shoot on net.\n(Shoulder check before the puck arrives; pick it up off the boards with stick or skate.)",
+ "objs": [
+  {
+   "t": "net",
+   "x": 11,
+   "y": 22.5,
+   "dir": "right"
+  },
+  {
+   "t": "goalie",
+   "x": 13.6,
+   "y": 22.5,
+   "c": "#111111"
+  },
+  {
+   "t": "coach",
+   "x": 4,
+   "y": 3
+  },
+  {
+   "t": "pucks",
+   "x": 7,
+   "y": 1.5
+  },
+  {
+   "t": "cone",
+   "x": 53,
+   "y": 22.5
+  },
+  {
+   "t": "player",
+   "x": 64,
+   "y": 22,
+   "label": "F",
+   "c": "#2a59a8"
+  },
+  {
+   "t": "player",
+   "x": 64,
+   "y": 18.3,
+   "label": "F",
+   "c": "#2a59a8"
+  },
+  {
+   "t": "player",
+   "x": 64,
+   "y": 14.6,
+   "label": "F",
+   "c": "#2a59a8"
+  },
+  {
+   "t": "player",
+   "x": 64,
+   "y": 10.9,
+   "label": "F",
+   "c": "#2a59a8"
+  },
+  {
+   "t": "skate",
+   "c": "#2a59a8",
+   "pts": [
+    {
+     "x": 62,
+     "y": 24.5
+    },
+    {
+     "x": 56,
+     "y": 27
+    },
+    {
+     "x": 50,
+     "y": 34
+    },
+    {
+     "x": 42,
+     "y": 40
+    }
+   ]
+  },
+  {
+   "t": "pass",
+   "c": "#111111",
+   "pts": [
+    {
+     "x": 4,
+     "y": 6
+    },
+    {
+     "x": 3,
+     "y": 16
+    },
+    {
+     "x": 5,
+     "y": 28
+    },
+    {
+     "x": 12,
+     "y": 37
+    },
+    {
+     "x": 24,
+     "y": 41
+    },
+    {
+     "x": 35,
+     "y": 41
+    }
+   ]
+  },
+  {
+   "t": "carry",
+   "c": "#2a59a8",
+   "pts": [
+    {
+     "x": 37,
+     "y": 40
+    },
+    {
+     "x": 46,
+     "y": 36
+    },
+    {
+     "x": 54,
+     "y": 31
+    }
+   ]
+  },
+  {
+   "t": "pass",
+   "c": "#2a59a8",
+   "pts": [
+    {
+     "x": 56,
+     "y": 29.5
+    },
+    {
+     "x": 62,
+     "y": 23.5
+    }
+   ]
+  },
+  {
+   "t": "skate",
+   "c": "#2a59a8",
+   "pts": [
+    {
+     "x": 55,
+     "y": 30
+    },
+    {
+     "x": 49,
+     "y": 24
+    },
+    {
+     "x": 52,
+     "y": 18
+    },
+    {
+     "x": 56,
+     "y": 15
+    }
+   ]
+  },
+  {
+   "t": "pass",
+   "c": "#2a59a8",
+   "pts": [
+    {
+     "x": 62,
+     "y": 13
+    },
+    {
+     "x": 52,
+     "y": 13.5
+    }
+   ]
+  },
+  {
+   "t": "carry",
+   "c": "#2a59a8",
+   "pts": [
+    {
+     "x": 50,
+     "y": 13
+    },
+    {
+     "x": 38,
+     "y": 12
+    },
+    {
+     "x": 28,
+     "y": 14
+    }
+   ]
+  },
+  {
+   "t": "shot",
+   "c": "#2a59a8",
+   "pts": [
+    {
+     "x": 26,
+     "y": 15
+    },
+    {
+     "x": 15,
+     "y": 21
+    }
+   ]
+  }
+ ],
+ "units": "feet: x from end boards (0) to far end boards (200); y from centre (-42.5 to 42.5)"
+}

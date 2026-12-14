@@ -1,0 +1,235 @@
+{
+ "app": "RinkBoard",
+ "version": 1,
+ "name": "Pass, Chip and 1 vs 1",
+ "rink": "quarter",
+ "notes": "D1 carries a puck up the wall and passes to F1, who skates up the boards facing the pass. F1 chips the puck past the coach, picks it up, curls around the cone and attacks 1 vs 1 against D1.\nRun the same station on the other side and switch halfway.\n(Good pass from the D; forward on the boards facing the pass; D works the angle; forward takes it wide or inside while protecting the puck.)",
+ "objs": [
+  {
+   "t": "net",
+   "x": 11,
+   "y": 22,
+   "dir": "right"
+  },
+  {
+   "t": "goalie",
+   "x": 13.6,
+   "y": 22,
+   "c": "#111111"
+  },
+  {
+   "t": "player",
+   "x": 19.5,
+   "y": 39,
+   "label": "F1",
+   "c": "#2a59a8"
+  },
+  {
+   "t": "player",
+   "x": 14,
+   "y": 13,
+   "label": "D1",
+   "c": "#d8352f"
+  },
+  {
+   "t": "pucks",
+   "x": 9,
+   "y": 10
+  },
+  {
+   "t": "coach",
+   "x": 61,
+   "y": 39
+  },
+  {
+   "t": "cone",
+   "x": 80,
+   "y": 35
+  },
+  {
+   "t": "carry",
+   "c": "#d8352f",
+   "pts": [
+    {
+     "x": 13,
+     "y": 15.5
+    },
+    {
+     "x": 6,
+     "y": 21
+    },
+    {
+     "x": 8,
+     "y": 30
+    },
+    {
+     "x": 14,
+     "y": 35
+    }
+   ]
+  },
+  {
+   "t": "pass",
+   "c": "#d8352f",
+   "pts": [
+    {
+     "x": 16,
+     "y": 36.5
+    },
+    {
+     "x": 37,
+     "y": 40
+    }
+   ]
+  },
+  {
+   "t": "skate",
+   "c": "#2a59a8",
+   "pts": [
+    {
+     "x": 22,
+     "y": 40.5
+    },
+    {
+     "x": 29,
+     "y": 41.5
+    },
+    {
+     "x": 36,
+     "y": 41.5
+    }
+   ]
+  },
+  {
+   "t": "pass",
+   "c": "#2a59a8",
+   "pts": [
+    {
+     "x": 41,
+     "y": 40.5
+    },
+    {
+     "x": 52,
+     "y": 41.5
+    },
+    {
+     "x": 64,
+     "y": 42
+    },
+    {
+     "x": 70,
+     "y": 40.5
+    }
+   ]
+  },
+  {
+   "t": "skate",
+   "c": "#2a59a8",
+   "pts": [
+    {
+     "x": 40,
+     "y": 40
+    },
+    {
+     "x": 52,
+     "y": 37
+    },
+    {
+     "x": 62,
+     "y": 35
+    },
+    {
+     "x": 69,
+     "y": 38
+    }
+   ]
+  },
+  {
+   "t": "carry",
+   "c": "#2a59a8",
+   "pts": [
+    {
+     "x": 71,
+     "y": 40
+    },
+    {
+     "x": 80,
+     "y": 40
+    },
+    {
+     "x": 84,
+     "y": 34
+    },
+    {
+     "x": 79,
+     "y": 28
+    },
+    {
+     "x": 70,
+     "y": 27
+    }
+   ]
+  },
+  {
+   "t": "skate",
+   "c": "#d8352f",
+   "pts": [
+    {
+     "x": 16,
+     "y": 30
+    },
+    {
+     "x": 30,
+     "y": 32
+    },
+    {
+     "x": 52,
+     "y": 26
+    }
+   ]
+  },
+  {
+   "t": "back",
+   "c": "#d8352f",
+   "pts": [
+    {
+     "x": 53,
+     "y": 25
+    },
+    {
+     "x": 44,
+     "y": 22
+    },
+    {
+     "x": 36,
+     "y": 20
+    }
+   ]
+  },
+  {
+   "t": "stick",
+   "x": 22,
+   "y": 5,
+   "a": 0
+  },
+  {
+   "t": "stick",
+   "x": 36,
+   "y": 5,
+   "a": 0
+  },
+  {
+   "t": "stick",
+   "x": 50,
+   "y": 5,
+   "a": 0
+  },
+  {
+   "t": "stick",
+   "x": 64,
+   "y": 5,
+   "a": 0
+  }
+ ],
+ "units": "feet: x from end boards (0) to far end boards (200); y from centre (-42.5 to 42.5)"
+}

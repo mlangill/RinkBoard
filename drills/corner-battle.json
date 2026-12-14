@@ -1,0 +1,124 @@
+{
+ "app": "RinkBoard",
+ "version": 1,
+ "name": "Corner Battle",
+ "rink": "quarter",
+ "notes": "The coach flips a puck into the corner and F1 and D1 battle for it. F2 and D2 wait along the boards as support players.\nThe player who wins the puck must make a pass to their teammate and get it back before shooting. If possession changes, the new team must also make a pass before shooting.\n(Strong, wide stance; stick lifts and body position to box out; get open for the return pass; head on a swivel when defending.)",
+ "objs": [
+  {
+   "t": "net",
+   "x": 11,
+   "y": 30,
+   "dir": "right"
+  },
+  {
+   "t": "goalie",
+   "x": 13.6,
+   "y": 30,
+   "c": "#111111"
+  },
+  {
+   "t": "player",
+   "x": 4.5,
+   "y": 24,
+   "label": "D1",
+   "c": "#d8352f"
+  },
+  {
+   "t": "player",
+   "x": 4.5,
+   "y": 20,
+   "label": "D2",
+   "c": "#d8352f"
+  },
+  {
+   "t": "player",
+   "x": 4.5,
+   "y": 16,
+   "label": "D3",
+   "c": "#d8352f"
+  },
+  {
+   "t": "player",
+   "x": 26,
+   "y": 39.5,
+   "label": "F1",
+   "c": "#2a59a8"
+  },
+  {
+   "t": "player",
+   "x": 31,
+   "y": 39.5,
+   "label": "F2",
+   "c": "#2a59a8"
+  },
+  {
+   "t": "player",
+   "x": 37,
+   "y": 39.5,
+   "label": "F3",
+   "c": "#2a59a8"
+  },
+  {
+   "t": "coach",
+   "x": 24,
+   "y": 31
+  },
+  {
+   "t": "puck",
+   "x": 13.5,
+   "y": 37.5
+  },
+  {
+   "t": "pass",
+   "c": "#111111",
+   "pts": [
+    {
+     "x": 22.5,
+     "y": 32.5
+    },
+    {
+     "x": 15,
+     "y": 36.5
+    }
+   ]
+  },
+  {
+   "t": "skate",
+   "c": "#2a59a8",
+   "pts": [
+    {
+     "x": 24.5,
+     "y": 38.5
+    },
+    {
+     "x": 19,
+     "y": 38.5
+    },
+    {
+     "x": 16,
+     "y": 38
+    }
+   ]
+  },
+  {
+   "t": "skate",
+   "c": "#d8352f",
+   "pts": [
+    {
+     "x": 6,
+     "y": 26
+    },
+    {
+     "x": 8.5,
+     "y": 31
+    },
+    {
+     "x": 11.5,
+     "y": 35
+    }
+   ]
+  }
+ ],
+ "units": "feet: x from end boards (0) to far end boards (200); y from centre (-42.5 to 42.5)"
+}

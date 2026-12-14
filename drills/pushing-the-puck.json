@@ -1,0 +1,146 @@
+{
+ "app": "RinkBoard",
+ "version": 1,
+ "name": "Pushing the Puck / Backwards with the Puck",
+ "rink": "zone",
+ "notes": "Forward version: skate fast with the puck under control, first with one hand on the stick, then two. Pivot around both cones and finish with a shot on goal.\nBackward version: carry the puck skating backward with the puck off to the side, change to forward, pivot around both cones and shoot.\n(Forwards: puck out in front on the forehand or backhand. Backwards: puck off to the side, pulling it north-south.)",
+ "objs": [
+  {
+   "t": "net",
+   "x": 69,
+   "y": -38,
+   "dir": "up"
+  },
+  {
+   "t": "goalie",
+   "x": 69,
+   "y": -35.4,
+   "c": "#111111"
+  },
+  {
+   "t": "player",
+   "x": 98,
+   "y": -28,
+   "label": "F",
+   "c": "#111111"
+  },
+  {
+   "t": "player",
+   "x": 98,
+   "y": -32,
+   "label": "F",
+   "c": "#111111"
+  },
+  {
+   "t": "player",
+   "x": 98,
+   "y": -36,
+   "label": "F",
+   "c": "#111111"
+  },
+  {
+   "t": "player",
+   "x": 98,
+   "y": -40,
+   "label": "F",
+   "c": "#111111"
+  },
+  {
+   "t": "player",
+   "x": 92,
+   "y": -39,
+   "label": "F",
+   "c": "#111111"
+  },
+  {
+   "t": "pucks",
+   "x": 94.5,
+   "y": -41
+  },
+  {
+   "t": "cone",
+   "x": 85,
+   "y": 36
+  },
+  {
+   "t": "cone",
+   "x": 81,
+   "y": 0
+  },
+  {
+   "t": "pivot",
+   "x": 85,
+   "y": 39.5,
+   "c": "#111111"
+  },
+  {
+   "t": "pivot",
+   "x": 78,
+   "y": 3,
+   "c": "#111111"
+  },
+  {
+   "t": "carry",
+   "c": "#111111",
+   "pts": [
+    {
+     "x": 91,
+     "y": -36
+    },
+    {
+     "x": 91,
+     "y": -10
+    },
+    {
+     "x": 90,
+     "y": 20
+    },
+    {
+     "x": 88,
+     "y": 34
+    }
+   ]
+  },
+  {
+   "t": "carry",
+   "c": "#111111",
+   "pts": [
+    {
+     "x": 82,
+     "y": 38
+    },
+    {
+     "x": 80,
+     "y": 20
+    },
+    {
+     "x": 78,
+     "y": 4
+    },
+    {
+     "x": 77,
+     "y": -10
+    },
+    {
+     "x": 74,
+     "y": -25
+    }
+   ]
+  },
+  {
+   "t": "shot",
+   "c": "#111111",
+   "pts": [
+    {
+     "x": 73.5,
+     "y": -27
+    },
+    {
+     "x": 70,
+     "y": -34
+    }
+   ]
+  }
+ ],
+ "units": "feet: x from end boards (0) to far end boards (200); y from centre (-42.5 to 42.5)"
+}

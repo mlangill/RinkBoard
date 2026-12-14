@@ -1,0 +1,173 @@
+{
+ "app": "RinkBoard",
+ "version": 1,
+ "name": "Behind the Net 2 vs 2 / 3 vs 3",
+ "rink": "zone",
+ "notes": "Two nets on the goal line, one for each team. Teams line up at the faceoff dots. On the whistle, players skate behind their own net before going after a loose puck placed by the coach, then play 2 vs 2 or 3 vs 3.\nThe coach can put the puck in the middle to create a race, or closer to one team to turn it into a forecheck for the other side.",
+ "objs": [
+  {
+   "t": "net",
+   "x": 11,
+   "y": 24,
+   "dir": "right"
+  },
+  {
+   "t": "goalie",
+   "x": 13.6,
+   "y": 24,
+   "c": "#2a59a8"
+  },
+  {
+   "t": "net",
+   "x": 11,
+   "y": -24,
+   "dir": "right"
+  },
+  {
+   "t": "goalie",
+   "x": 13.6,
+   "y": -24,
+   "c": "#3dbb4a"
+  },
+  {
+   "t": "player",
+   "x": 33,
+   "y": 17,
+   "label": "X",
+   "c": "#2a59a8"
+  },
+  {
+   "t": "player",
+   "x": 33,
+   "y": 13.5,
+   "label": "X",
+   "c": "#2a59a8"
+  },
+  {
+   "t": "player",
+   "x": 33,
+   "y": 10,
+   "label": "X",
+   "c": "#2a59a8"
+  },
+  {
+   "t": "player",
+   "x": 33,
+   "y": -10,
+   "label": "O",
+   "c": "#3dbb4a"
+  },
+  {
+   "t": "player",
+   "x": 33,
+   "y": -13.5,
+   "label": "O",
+   "c": "#3dbb4a"
+  },
+  {
+   "t": "player",
+   "x": 33,
+   "y": -17,
+   "label": "O",
+   "c": "#3dbb4a"
+  },
+  {
+   "t": "coach",
+   "x": 34,
+   "y": 0
+  },
+  {
+   "t": "pucks",
+   "x": 37,
+   "y": -1.5
+  },
+  {
+   "t": "puck",
+   "x": 24,
+   "y": -4
+  },
+  {
+   "t": "skate",
+   "c": "#2a59a8",
+   "pts": [
+    {
+     "x": 31,
+     "y": 17
+    },
+    {
+     "x": 20,
+     "y": 19
+    },
+    {
+     "x": 9,
+     "y": 19.5
+    },
+    {
+     "x": 5.5,
+     "y": 24
+    },
+    {
+     "x": 9,
+     "y": 28.5
+    },
+    {
+     "x": 18,
+     "y": 28
+    },
+    {
+     "x": 25,
+     "y": 8
+    }
+   ]
+  },
+  {
+   "t": "skate",
+   "c": "#3dbb4a",
+   "pts": [
+    {
+     "x": 31,
+     "y": -17
+    },
+    {
+     "x": 20,
+     "y": -19
+    },
+    {
+     "x": 9,
+     "y": -19.5
+    },
+    {
+     "x": 5.5,
+     "y": -24
+    },
+    {
+     "x": 9,
+     "y": -28.5
+    },
+    {
+     "x": 18,
+     "y": -28
+    },
+    {
+     "x": 25,
+     "y": -8
+    }
+   ]
+  },
+  {
+   "t": "pass",
+   "c": "#111111",
+   "pts": [
+    {
+     "x": 33,
+     "y": -2
+    },
+    {
+     "x": 25.5,
+     "y": -3.5
+    }
+   ]
+  }
+ ],
+ "units": "feet: x from end boards (0) to far end boards (200); y from centre (-42.5 to 42.5)"
+}

@@ -1,0 +1,237 @@
+{
+ "app": "RinkBoard",
+ "version": 1,
+ "name": "Shooting and Screens",
+ "rink": "zone",
+ "notes": "F1, F2 and a D leave at the same time from the corner, each with a puck. F1 goes around the closest cone, shoots, and stays in front of the net to screen. F2 goes around the second cone and shoots with F1 screening, then also stops at the net.\nThe D goes around the third cone and shoots from inside the blue line through both screens. Then the group from the other corner goes.",
+ "objs": [
+  {
+   "t": "net",
+   "x": 11,
+   "y": 0,
+   "dir": "right"
+  },
+  {
+   "t": "goalie",
+   "x": 13.6,
+   "y": 0,
+   "c": "#111111"
+  },
+  {
+   "t": "player",
+   "x": 16,
+   "y": 36,
+   "label": "F1",
+   "c": "#2a59a8"
+  },
+  {
+   "t": "player",
+   "x": 12,
+   "y": 32.5,
+   "label": "F2",
+   "c": "#2a59a8"
+  },
+  {
+   "t": "player",
+   "x": 9.5,
+   "y": 28.5,
+   "label": "D",
+   "c": "#d8352f"
+  },
+  {
+   "t": "pucks",
+   "x": 20,
+   "y": 38
+  },
+  {
+   "t": "player",
+   "x": 16,
+   "y": -36,
+   "label": "F1",
+   "c": "#2a59a8"
+  },
+  {
+   "t": "player",
+   "x": 12,
+   "y": -32.5,
+   "label": "F2",
+   "c": "#2a59a8"
+  },
+  {
+   "t": "player",
+   "x": 9.5,
+   "y": -28.5,
+   "label": "D",
+   "c": "#d8352f"
+  },
+  {
+   "t": "pucks",
+   "x": 20,
+   "y": -38
+  },
+  {
+   "t": "cone",
+   "x": 80,
+   "y": -28
+  },
+  {
+   "t": "cone",
+   "x": 80,
+   "y": 0
+  },
+  {
+   "t": "cone",
+   "x": 80,
+   "y": 28
+  },
+  {
+   "t": "carry",
+   "c": "#2a59a8",
+   "pts": [
+    {
+     "x": 18,
+     "y": -37.5
+    },
+    {
+     "x": 50,
+     "y": -39
+    },
+    {
+     "x": 78,
+     "y": -35
+    },
+    {
+     "x": 84,
+     "y": -29
+    },
+    {
+     "x": 78,
+     "y": -23
+    },
+    {
+     "x": 56,
+     "y": -16
+    },
+    {
+     "x": 30,
+     "y": -7
+    }
+   ]
+  },
+  {
+   "t": "shot",
+   "c": "#2a59a8",
+   "pts": [
+    {
+     "x": 28,
+     "y": -6
+    },
+    {
+     "x": 16.5,
+     "y": -1.5
+    }
+   ]
+  },
+  {
+   "t": "carry",
+   "c": "#2a59a8",
+   "pts": [
+    {
+     "x": 14,
+     "y": -31
+    },
+    {
+     "x": 48,
+     "y": -33
+    },
+    {
+     "x": 76,
+     "y": -24
+    },
+    {
+     "x": 84,
+     "y": -6
+    },
+    {
+     "x": 85,
+     "y": 2
+    },
+    {
+     "x": 78,
+     "y": 4
+    },
+    {
+     "x": 55,
+     "y": 3
+    },
+    {
+     "x": 34,
+     "y": 2
+    }
+   ]
+  },
+  {
+   "t": "shot",
+   "c": "#2a59a8",
+   "pts": [
+    {
+     "x": 32,
+     "y": 2
+    },
+    {
+     "x": 16.5,
+     "y": 0.8
+    }
+   ]
+  },
+  {
+   "t": "carry",
+   "c": "#d8352f",
+   "pts": [
+    {
+     "x": 11,
+     "y": -27
+    },
+    {
+     "x": 44,
+     "y": -27
+    },
+    {
+     "x": 72,
+     "y": -14
+    },
+    {
+     "x": 82,
+     "y": 22
+    },
+    {
+     "x": 86,
+     "y": 30
+    },
+    {
+     "x": 79,
+     "y": 33
+    },
+    {
+     "x": 68,
+     "y": 26
+    }
+   ]
+  },
+  {
+   "t": "shot",
+   "c": "#d8352f",
+   "pts": [
+    {
+     "x": 66,
+     "y": 24
+    },
+    {
+     "x": 16.5,
+     "y": 2.5
+    }
+   ]
+  }
+ ],
+ "units": "feet: x from end boards (0) to far end boards (200); y from centre (-42.5 to 42.5)"
+}

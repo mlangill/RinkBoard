@@ -1,0 +1,262 @@
+{
+ "app": "RinkBoard",
+ "version": 1,
+ "name": "Half Ice Shooting with D Feed",
+ "rink": "zone",
+ "notes": "Forwards start at the faceoff circles; D start in the high slot with pucks in both corners.\nD1 skates to the net, curls into the corner, picks up a puck and passes to the forward on that side, who has slid toward the wall. The forward carries around the outside of the circle and shoots. Alternate sides with D2.",
+ "objs": [
+  {
+   "t": "net",
+   "x": 11,
+   "y": 0,
+   "dir": "right"
+  },
+  {
+   "t": "goalie",
+   "x": 13.6,
+   "y": 0,
+   "c": "#111111"
+  },
+  {
+   "t": "pucks",
+   "x": 7,
+   "y": 28
+  },
+  {
+   "t": "pucks",
+   "x": 7,
+   "y": -28
+  },
+  {
+   "t": "player",
+   "x": 32,
+   "y": 22,
+   "label": "F",
+   "c": "#2a59a8"
+  },
+  {
+   "t": "player",
+   "x": 36.5,
+   "y": 22,
+   "label": "F",
+   "c": "#2a59a8"
+  },
+  {
+   "t": "player",
+   "x": 32,
+   "y": -22,
+   "label": "F",
+   "c": "#2a59a8"
+  },
+  {
+   "t": "player",
+   "x": 36.5,
+   "y": -22,
+   "label": "F",
+   "c": "#2a59a8"
+  },
+  {
+   "t": "player",
+   "x": 55,
+   "y": 0,
+   "label": "D1",
+   "c": "#d8352f"
+  },
+  {
+   "t": "player",
+   "x": 60,
+   "y": 0,
+   "label": "D2",
+   "c": "#d8352f"
+  },
+  {
+   "t": "skate",
+   "c": "#d8352f",
+   "pts": [
+    {
+     "x": 53,
+     "y": 1.5
+    },
+    {
+     "x": 24,
+     "y": 4
+    },
+    {
+     "x": 13,
+     "y": 9
+    },
+    {
+     "x": 8,
+     "y": 22
+    }
+   ]
+  },
+  {
+   "t": "pass",
+   "c": "#d8352f",
+   "pts": [
+    {
+     "x": 9,
+     "y": 26
+    },
+    {
+     "x": 17,
+     "y": 34
+    }
+   ]
+  },
+  {
+   "t": "skate",
+   "c": "#2a59a8",
+   "pts": [
+    {
+     "x": 31,
+     "y": 24.5
+    },
+    {
+     "x": 25,
+     "y": 30
+    },
+    {
+     "x": 19,
+     "y": 34
+    }
+   ]
+  },
+  {
+   "t": "carry",
+   "c": "#2a59a8",
+   "pts": [
+    {
+     "x": 20,
+     "y": 36
+    },
+    {
+     "x": 30,
+     "y": 40
+    },
+    {
+     "x": 44,
+     "y": 32
+    },
+    {
+     "x": 43,
+     "y": 15
+    },
+    {
+     "x": 31,
+     "y": 8
+    }
+   ]
+  },
+  {
+   "t": "shot",
+   "c": "#2a59a8",
+   "pts": [
+    {
+     "x": 29,
+     "y": 7
+    },
+    {
+     "x": 16,
+     "y": 2
+    }
+   ]
+  },
+  {
+   "t": "skate",
+   "c": "#d8352f",
+   "pts": [
+    {
+     "x": 58,
+     "y": -1.5
+    },
+    {
+     "x": 28,
+     "y": -4
+    },
+    {
+     "x": 14,
+     "y": -10
+    },
+    {
+     "x": 8,
+     "y": -22
+    }
+   ]
+  },
+  {
+   "t": "pass",
+   "c": "#d8352f",
+   "pts": [
+    {
+     "x": 9,
+     "y": -26
+    },
+    {
+     "x": 17,
+     "y": -34
+    }
+   ]
+  },
+  {
+   "t": "skate",
+   "c": "#2a59a8",
+   "pts": [
+    {
+     "x": 31,
+     "y": -24.5
+    },
+    {
+     "x": 25,
+     "y": -30
+    },
+    {
+     "x": 19,
+     "y": -34
+    }
+   ]
+  },
+  {
+   "t": "carry",
+   "c": "#2a59a8",
+   "pts": [
+    {
+     "x": 20,
+     "y": -36
+    },
+    {
+     "x": 30,
+     "y": -40
+    },
+    {
+     "x": 44,
+     "y": -32
+    },
+    {
+     "x": 43,
+     "y": -15
+    },
+    {
+     "x": 31,
+     "y": -8
+    }
+   ]
+  },
+  {
+   "t": "shot",
+   "c": "#2a59a8",
+   "pts": [
+    {
+     "x": 29,
+     "y": -7
+    },
+    {
+     "x": 16,
+     "y": -2
+    }
+   ]
+  }
+ ],
+ "units": "feet: x from end boards (0) to far end boards (200); y from centre (-42.5 to 42.5)"
+}

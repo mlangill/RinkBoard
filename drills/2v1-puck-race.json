@@ -1,0 +1,187 @@
+{
+ "app": "RinkBoard",
+ "version": 1,
+ "name": "2 vs 1 Puck Race",
+ "rink": "quarter",
+ "notes": "The coach places a puck near the top of the circle. On the whistle, two players (X1 and X2) race from the goal line for the loose puck.\nThe player who wins the race passes to the next player at the blue line (O). Once the pass is made, O attacks the net with the puck winner, 2 vs 1 against the player who lost the race. Play it out to the whistle.\nVariations: change how players start (on their stomach, on their back, facing the boards), move where the puck is placed, or have players circle behind the net before racing so they have to get through traffic.",
+ "objs": [
+  {
+   "t": "net",
+   "x": 11,
+   "y": 24.5,
+   "dir": "right"
+  },
+  {
+   "t": "goalie",
+   "x": 13.6,
+   "y": 24.5,
+   "c": "#111111"
+  },
+  {
+   "t": "player",
+   "x": 13,
+   "y": 37,
+   "label": "X1",
+   "c": "#111111"
+  },
+  {
+   "t": "player",
+   "x": 13,
+   "y": 11,
+   "label": "X2",
+   "c": "#111111"
+  },
+  {
+   "t": "puck",
+   "x": 35.5,
+   "y": 24
+  },
+  {
+   "t": "player",
+   "x": 60,
+   "y": 26,
+   "label": "O",
+   "c": "#d8352f"
+  },
+  {
+   "t": "player",
+   "x": 65,
+   "y": 21,
+   "label": "O",
+   "c": "#111111"
+  },
+  {
+   "t": "player",
+   "x": 65.5,
+   "y": 17,
+   "label": "O",
+   "c": "#3dbb4a"
+  },
+  {
+   "t": "player",
+   "x": 66,
+   "y": 13,
+   "label": "O",
+   "c": "#f47c20"
+  },
+  {
+   "t": "coach",
+   "x": 60,
+   "y": 15
+  },
+  {
+   "t": "pucks",
+   "x": 61,
+   "y": 11
+  },
+  {
+   "t": "skate",
+   "c": "#111111",
+   "pts": [
+    {
+     "x": 14.5,
+     "y": 34.5
+    },
+    {
+     "x": 24,
+     "y": 28.5
+    },
+    {
+     "x": 33,
+     "y": 25
+    }
+   ]
+  },
+  {
+   "t": "skate",
+   "c": "#111111",
+   "pts": [
+    {
+     "x": 14.5,
+     "y": 13.5
+    },
+    {
+     "x": 24,
+     "y": 19
+    },
+    {
+     "x": 32,
+     "y": 22.5
+    }
+   ]
+  },
+  {
+   "t": "pass",
+   "c": "#111111",
+   "pts": [
+    {
+     "x": 37,
+     "y": 24.5
+    },
+    {
+     "x": 57.5,
+     "y": 26
+    }
+   ]
+  },
+  {
+   "t": "carry",
+   "c": "#d8352f",
+   "pts": [
+    {
+     "x": 58,
+     "y": 28
+    },
+    {
+     "x": 52,
+     "y": 33
+    },
+    {
+     "x": 44,
+     "y": 36
+    },
+    {
+     "x": 36,
+     "y": 35
+    }
+   ]
+  },
+  {
+   "t": "skate",
+   "c": "#111111",
+   "pts": [
+    {
+     "x": 35,
+     "y": 26
+    },
+    {
+     "x": 41,
+     "y": 31
+    },
+    {
+     "x": 42,
+     "y": 37
+    }
+   ]
+  },
+  {
+   "t": "back",
+   "c": "#111111",
+   "pts": [
+    {
+     "x": 33,
+     "y": 20.5
+    },
+    {
+     "x": 39,
+     "y": 17
+    },
+    {
+     "x": 47,
+     "y": 15
+    }
+   ]
+  }
+ ],
+ "units": "feet: x from end boards (0) to far end boards (200); y from centre (-42.5 to 42.5)"
+}

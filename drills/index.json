@@ -42,6 +42,195 @@
     "game",
     "fun"
    ]
+  },
+  {
+   "file": "drills/2v1-puck-race.json",
+   "name": "2 vs 1 Puck Race",
+   "rink": "quarter",
+   "tags": [
+    "2 on 1",
+    "puck race",
+    "battle"
+   ]
+  },
+  {
+   "file": "drills/corner-battle.json",
+   "name": "Corner Battle",
+   "rink": "quarter",
+   "tags": [
+    "battle",
+    "1 on 1",
+    "small area"
+   ]
+  },
+  {
+   "file": "drills/wall-retrieval.json",
+   "name": "Wall Retrieval",
+   "rink": "quarter",
+   "tags": [
+    "wall play",
+    "passing",
+    "shooting"
+   ]
+  },
+  {
+   "file": "drills/decision-time-2v1.json",
+   "name": "Decision Time 2 vs 1",
+   "rink": "quarter",
+   "tags": [
+    "2 on 1",
+    "decision making",
+    "passing"
+   ]
+  },
+  {
+   "file": "drills/behind-the-net-2v2-3v3.json",
+   "name": "Behind the Net 2 vs 2 / 3 vs 3",
+   "rink": "zone",
+   "tags": [
+    "small game",
+    "battle",
+    "3 on 3"
+   ]
+  },
+  {
+   "file": "drills/pass-chip-1v1.json",
+   "name": "Pass, Chip and 1 vs 1",
+   "rink": "quarter",
+   "tags": [
+    "1 on 1",
+    "passing",
+    "wall play"
+   ]
+  },
+  {
+   "file": "drills/3v3-coach-outlet.json",
+   "name": "3 vs 3 with Coach Outlet",
+   "rink": "zone",
+   "tags": [
+    "small game",
+    "3 on 3",
+    "transition"
+   ]
+  },
+  {
+   "file": "drills/pre-game-warm-up.json",
+   "name": "Pre-Game Warm-Up",
+   "rink": "zone",
+   "tags": [
+    "warm-up",
+    "passing",
+    "shooting"
+   ]
+  },
+  {
+   "file": "drills/pushing-the-puck.json",
+   "name": "Pushing the Puck / Backwards with the Puck",
+   "rink": "zone",
+   "tags": [
+    "skating",
+    "puck control",
+    "pivots"
+   ]
+  },
+  {
+   "file": "drills/pass-and-go-a-b.json",
+   "name": "Pass and Go (Drill A and B)",
+   "rink": "quarter",
+   "tags": [
+    "passing",
+    "pivots",
+    "shooting"
+   ]
+  },
+  {
+   "file": "drills/touch-pass.json",
+   "name": "Touch Pass",
+   "rink": "quarter",
+   "tags": [
+    "passing",
+    "shooting",
+    "one-timer"
+   ]
+  },
+  {
+   "file": "drills/wall-retrieval-attack.json",
+   "name": "Wall Retrieval Attack",
+   "rink": "quarter",
+   "tags": [
+    "wall play",
+    "passing",
+    "shooting"
+   ]
+  },
+  {
+   "file": "drills/2-1-2-ozone-forecheck.json",
+   "name": "2-1-2 Offensive Zone Forecheck",
+   "rink": "zone",
+   "tags": [
+    "forecheck",
+    "systems",
+    "shooting"
+   ]
+  },
+  {
+   "file": "drills/3-shots-3-ways.json",
+   "name": "3 Shots 3 Ways",
+   "rink": "quarter",
+   "tags": [
+    "shooting",
+    "quick release"
+   ]
+  },
+  {
+   "file": "drills/half-ice-shooting-d-feed.json",
+   "name": "Half Ice Shooting with D Feed",
+   "rink": "zone",
+   "tags": [
+    "shooting",
+    "passing",
+    "half ice"
+   ]
+  },
+  {
+   "file": "drills/half-ice-1v1-wall.json",
+   "name": "Half Ice 1 vs 1 off the Wall",
+   "rink": "zone",
+   "tags": [
+    "1 on 1",
+    "half ice",
+    "transition"
+   ]
+  },
+  {
+   "file": "drills/shooting-and-screens.json",
+   "name": "Shooting and Screens",
+   "rink": "zone",
+   "tags": [
+    "shooting",
+    "screens",
+    "D"
+   ]
+  },
+  {
+   "file": "drills/continuous-3v3-blue-line.json",
+   "name": "Continuous 3 vs 3 from the Blue Line",
+   "rink": "zone",
+   "tags": [
+    "small game",
+    "3 on 3",
+    "transition"
+   ]
+  },
+  {
+   "file": "drills/six-cone-skating-series.json",
+   "name": "Six-Cone Skating Series",
+   "rink": "zone",
+   "tags": [
+    "skating",
+    "edges",
+    "tight turns"
+   ]
   }
  ]
 }

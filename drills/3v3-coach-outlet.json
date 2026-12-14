@@ -1,0 +1,138 @@
+{
+ "app": "RinkBoard",
+ "version": 1,
+ "name": "3 vs 3 with Coach Outlet",
+ "rink": "zone",
+ "notes": "Two nets in the zone, one flipped facing the other. The coach dumps a puck into the corner to start.\nWhichever team gets the puck and passes to a coach is on offense and can shoot on either net. The coach always passes back to the team that passed to them. If the defending team wins the puck, they must pass to a coach before they can attack.",
+ "objs": [
+  {
+   "t": "net",
+   "x": 11,
+   "y": 0,
+   "dir": "right"
+  },
+  {
+   "t": "goalie",
+   "x": 13.6,
+   "y": 0,
+   "c": "#111111"
+  },
+  {
+   "t": "net",
+   "x": 57.5,
+   "y": 0,
+   "dir": "left"
+  },
+  {
+   "t": "bumper",
+   "x": 62,
+   "y": 0,
+   "a": 90
+  },
+  {
+   "t": "player",
+   "x": 28,
+   "y": 13,
+   "label": "",
+   "c": "#d8352f"
+  },
+  {
+   "t": "player",
+   "x": 55,
+   "y": -30,
+   "label": "",
+   "c": "#d8352f"
+  },
+  {
+   "t": "player",
+   "x": 9.5,
+   "y": -24,
+   "label": "",
+   "c": "#d8352f"
+  },
+  {
+   "t": "player",
+   "x": 30,
+   "y": -1,
+   "label": "",
+   "c": "#2a59a8"
+  },
+  {
+   "t": "player",
+   "x": 43.5,
+   "y": -13,
+   "label": "",
+   "c": "#2a59a8"
+  },
+  {
+   "t": "player",
+   "x": 19,
+   "y": -22.5,
+   "label": "",
+   "c": "#2a59a8"
+  },
+  {
+   "t": "player",
+   "x": 89,
+   "y": 30,
+   "label": "",
+   "c": "#d8352f"
+  },
+  {
+   "t": "player",
+   "x": 89,
+   "y": 24,
+   "label": "",
+   "c": "#d8352f"
+  },
+  {
+   "t": "player",
+   "x": 89,
+   "y": 18,
+   "label": "",
+   "c": "#d8352f"
+  },
+  {
+   "t": "player",
+   "x": 89,
+   "y": -16,
+   "label": "",
+   "c": "#2a59a8"
+  },
+  {
+   "t": "player",
+   "x": 89,
+   "y": -22,
+   "label": "",
+   "c": "#2a59a8"
+  },
+  {
+   "t": "player",
+   "x": 89,
+   "y": -28,
+   "label": "",
+   "c": "#2a59a8"
+  },
+  {
+   "t": "pucks",
+   "x": 84,
+   "y": -2
+  },
+  {
+   "t": "coach",
+   "x": 34,
+   "y": 40
+  },
+  {
+   "t": "coach",
+   "x": 34,
+   "y": -40
+  },
+  {
+   "t": "puck",
+   "x": 14,
+   "y": -30
+  }
+ ],
+ "units": "feet: x from end boards (0) to far end boards (200); y from centre (-42.5 to 42.5)"
+}

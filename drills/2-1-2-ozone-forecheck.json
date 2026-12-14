@@ -1,0 +1,283 @@
+{
+ "app": "RinkBoard",
+ "version": 1,
+ "name": "2-1-2 Offensive Zone Forecheck",
+ "rink": "zone",
+ "notes": "A walkthrough of the 2-1-2 forecheck. The coach dumps a puck into the corner, where a second coach plays the opposing defenceman and pins it on the boards. F1 pressures and battles to free the puck, F2 supports and collects it, then feeds F3 in the high slot for a quick shot or a pass to D1 or D2.\nA third coach then passes a new puck to D1. D1 moves it to D2, who steps into a shot while the forwards take the net front and slot for rebounds and passing options.",
+ "objs": [
+  {
+   "t": "net",
+   "x": 11,
+   "y": 0,
+   "dir": "right"
+  },
+  {
+   "t": "goalie",
+   "x": 13.6,
+   "y": 0,
+   "c": "#111111"
+  },
+  {
+   "t": "coach",
+   "x": 6,
+   "y": -25
+  },
+  {
+   "t": "puck",
+   "x": 6,
+   "y": -29
+  },
+  {
+   "t": "player",
+   "x": 76,
+   "y": -9.5,
+   "label": "F1",
+   "c": "#f47c20"
+  },
+  {
+   "t": "player",
+   "x": 76,
+   "y": -24,
+   "label": "F2",
+   "c": "#3dbb4a"
+  },
+  {
+   "t": "player",
+   "x": 76,
+   "y": -37,
+   "label": "F3",
+   "c": "#7b3fa0"
+  },
+  {
+   "t": "player",
+   "x": 72,
+   "y": 12,
+   "label": "D1",
+   "c": "#111111"
+  },
+  {
+   "t": "player",
+   "x": 72.5,
+   "y": -28,
+   "label": "D2",
+   "c": "#111111"
+  },
+  {
+   "t": "coach",
+   "x": 88,
+   "y": -13
+  },
+  {
+   "t": "pucks",
+   "x": 91,
+   "y": -15
+  },
+  {
+   "t": "coach",
+   "x": 20,
+   "y": 39
+  },
+  {
+   "t": "pucks",
+   "x": 16,
+   "y": 40
+  },
+  {
+   "t": "player",
+   "x": 86,
+   "y": 40,
+   "label": "D",
+   "c": "#111111"
+  },
+  {
+   "t": "player",
+   "x": 90,
+   "y": 40,
+   "label": "D",
+   "c": "#111111"
+  },
+  {
+   "t": "player",
+   "x": 94,
+   "y": 40,
+   "label": "D",
+   "c": "#111111"
+  },
+  {
+   "t": "player",
+   "x": 86,
+   "y": -40,
+   "label": "F",
+   "c": "#111111"
+  },
+  {
+   "t": "player",
+   "x": 90,
+   "y": -40,
+   "label": "F",
+   "c": "#111111"
+  },
+  {
+   "t": "player",
+   "x": 94,
+   "y": -40,
+   "label": "F",
+   "c": "#111111"
+  },
+  {
+   "t": "pass",
+   "c": "#111111",
+   "pts": [
+    {
+     "x": 86,
+     "y": -14
+    },
+    {
+     "x": 50,
+     "y": -24
+    },
+    {
+     "x": 12,
+     "y": -30
+    }
+   ]
+  },
+  {
+   "t": "skate",
+   "c": "#f47c20",
+   "pts": [
+    {
+     "x": 74,
+     "y": -11
+    },
+    {
+     "x": 45,
+     "y": -15
+    },
+    {
+     "x": 12,
+     "y": -26
+    }
+   ]
+  },
+  {
+   "t": "skate",
+   "c": "#3dbb4a",
+   "pts": [
+    {
+     "x": 74,
+     "y": -25.5
+    },
+    {
+     "x": 45,
+     "y": -23
+    },
+    {
+     "x": 21,
+     "y": -25
+    }
+   ]
+  },
+  {
+   "t": "skate",
+   "c": "#7b3fa0",
+   "pts": [
+    {
+     "x": 74,
+     "y": -37
+    },
+    {
+     "x": 48,
+     "y": -28
+    },
+    {
+     "x": 30,
+     "y": -15
+    }
+   ]
+  },
+  {
+   "t": "skate",
+   "c": "#111111",
+   "pts": [
+    {
+     "x": 88,
+     "y": 37
+    },
+    {
+     "x": 80,
+     "y": 28
+    },
+    {
+     "x": 73,
+     "y": 15
+    }
+   ]
+  },
+  {
+   "t": "skate",
+   "c": "#111111",
+   "pts": [
+    {
+     "x": 94,
+     "y": 20
+    },
+    {
+     "x": 88,
+     "y": 0
+    },
+    {
+     "x": 78,
+     "y": -18
+    },
+    {
+     "x": 73,
+     "y": -25.5
+    }
+   ]
+  },
+  {
+   "t": "pass",
+   "c": "#111111",
+   "pts": [
+    {
+     "x": 22,
+     "y": 37
+    },
+    {
+     "x": 70,
+     "y": 14
+    }
+   ]
+  },
+  {
+   "t": "pass",
+   "c": "#111111",
+   "pts": [
+    {
+     "x": 71,
+     "y": 9.5
+    },
+    {
+     "x": 72,
+     "y": -25
+    }
+   ]
+  },
+  {
+   "t": "shot",
+   "c": "#111111",
+   "pts": [
+    {
+     "x": 70,
+     "y": -27
+    },
+    {
+     "x": 15.5,
+     "y": -2
+    }
+   ]
+  }
+ ],
+ "units": "feet: x from end boards (0) to far end boards (200); y from centre (-42.5 to 42.5)"
+}

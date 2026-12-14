@@ -1,0 +1,209 @@
+{
+ "app": "RinkBoard",
+ "version": 1,
+ "name": "Half Ice 1 vs 1 off the Wall",
+ "rink": "zone",
+ "notes": "F1 skates up the wall from the corner. D1 carries a puck behind the net and up the same side, then passes to F1 in the neutral zone.\nF1 curls around the cone and attacks 1 vs 1 against D1, who has skated up and pivots to defend. Next pair goes when the play ends.",
+ "objs": [
+  {
+   "t": "net",
+   "x": 11,
+   "y": 0,
+   "dir": "right"
+  },
+  {
+   "t": "goalie",
+   "x": 13.6,
+   "y": 0,
+   "c": "#111111"
+  },
+  {
+   "t": "player",
+   "x": 12,
+   "y": -25,
+   "label": "D1",
+   "c": "#d8352f"
+  },
+  {
+   "t": "player",
+   "x": 8.5,
+   "y": -28,
+   "label": "D2",
+   "c": "#d8352f"
+  },
+  {
+   "t": "pucks",
+   "x": 14,
+   "y": -29
+  },
+  {
+   "t": "player",
+   "x": 24,
+   "y": -37,
+   "label": "F1",
+   "c": "#2a59a8"
+  },
+  {
+   "t": "player",
+   "x": 20,
+   "y": -35.5,
+   "label": "F2",
+   "c": "#2a59a8"
+  },
+  {
+   "t": "player",
+   "x": 16.5,
+   "y": -33,
+   "label": "F3",
+   "c": "#2a59a8"
+  },
+  {
+   "t": "cone",
+   "x": 72,
+   "y": 33
+  },
+  {
+   "t": "skate",
+   "c": "#2a59a8",
+   "pts": [
+    {
+     "x": 22,
+     "y": -35
+    },
+    {
+     "x": 12,
+     "y": -24
+    },
+    {
+     "x": 7,
+     "y": -8
+    },
+    {
+     "x": 9,
+     "y": 14
+    },
+    {
+     "x": 20,
+     "y": 34
+    },
+    {
+     "x": 48,
+     "y": 39.5
+    }
+   ]
+  },
+  {
+   "t": "carry",
+   "c": "#d8352f",
+   "pts": [
+    {
+     "x": 12,
+     "y": -22.5
+    },
+    {
+     "x": 6,
+     "y": -6
+    },
+    {
+     "x": 8,
+     "y": 12
+    },
+    {
+     "x": 16,
+     "y": 26
+    }
+   ]
+  },
+  {
+   "t": "pass",
+   "c": "#d8352f",
+   "pts": [
+    {
+     "x": 18,
+     "y": 27.5
+    },
+    {
+     "x": 56,
+     "y": 37
+    }
+   ]
+  },
+  {
+   "t": "carry",
+   "c": "#2a59a8",
+   "pts": [
+    {
+     "x": 59,
+     "y": 38
+    },
+    {
+     "x": 74,
+     "y": 37.5
+    },
+    {
+     "x": 75,
+     "y": 28
+    },
+    {
+     "x": 62,
+     "y": 22
+    },
+    {
+     "x": 44,
+     "y": 12
+    }
+   ]
+  },
+  {
+   "t": "skate",
+   "c": "#d8352f",
+   "pts": [
+    {
+     "x": 19,
+     "y": 27
+    },
+    {
+     "x": 40,
+     "y": 31
+    },
+    {
+     "x": 57,
+     "y": 26
+    }
+   ]
+  },
+  {
+   "t": "back",
+   "c": "#d8352f",
+   "pts": [
+    {
+     "x": 57,
+     "y": 24
+    },
+    {
+     "x": 46,
+     "y": 15
+    },
+    {
+     "x": 33,
+     "y": 8
+    }
+   ]
+  },
+  {
+   "t": "shot",
+   "c": "#2a59a8",
+   "pts": [
+    {
+     "x": 41,
+     "y": 10
+    },
+    {
+     "x": 16,
+     "y": 1.5
+    }
+   ]
+  }
+ ],
+ "units": "feet: x from end boards (0) to far end boards (200); y from centre (-42.5 to 42.5)"
+}

@@ -1,0 +1,172 @@
+{
+ "app": "RinkBoard",
+ "version": 1,
+ "name": "3 Shots 3 Ways",
+ "rink": "quarter",
+ "notes": "F1 starts facing the goalie in a wide, strong stance, just in front of an overturned net or bumper. F2 slides a puck through F1's feet; F1 explodes wide, pulls it to the forehand and gets a quick shot off.\nF1 then opens up for a pass from F2 for a second quick-release shot. Finally F2 banks a third puck off the overturned net or bumper; F1 tracks the rebound, attacks the far side and finishes with a third shot.",
+ "objs": [
+  {
+   "t": "net",
+   "x": 11,
+   "y": 22,
+   "dir": "right"
+  },
+  {
+   "t": "goalie",
+   "x": 13.6,
+   "y": 22,
+   "c": "#111111"
+  },
+  {
+   "t": "bumper",
+   "x": 23.5,
+   "y": 22,
+   "a": 90
+  },
+  {
+   "t": "player",
+   "x": 27.5,
+   "y": 22,
+   "label": "F1",
+   "c": "#111111"
+  },
+  {
+   "t": "player",
+   "x": 44,
+   "y": 22,
+   "label": "F2",
+   "c": "#111111"
+  },
+  {
+   "t": "player",
+   "x": 49,
+   "y": 22,
+   "label": "F",
+   "c": "#111111"
+  },
+  {
+   "t": "player",
+   "x": 54,
+   "y": 22,
+   "label": "F",
+   "c": "#111111"
+  },
+  {
+   "t": "coach",
+   "x": 39,
+   "y": 31.5
+  },
+  {
+   "t": "pucks",
+   "x": 43.5,
+   "y": 30.5
+  },
+  {
+   "t": "pass",
+   "c": "#111111",
+   "pts": [
+    {
+     "x": 41.5,
+     "y": 22
+    },
+    {
+     "x": 30,
+     "y": 22
+    }
+   ]
+  },
+  {
+   "t": "skate",
+   "c": "#3dbb4a",
+   "pts": [
+    {
+     "x": 27,
+     "y": 24.5
+    },
+    {
+     "x": 24,
+     "y": 29
+    },
+    {
+     "x": 20.5,
+     "y": 31
+    }
+   ]
+  },
+  {
+   "t": "skate",
+   "c": "#3dbb4a",
+   "pts": [
+    {
+     "x": 27,
+     "y": 19.5
+    },
+    {
+     "x": 24,
+     "y": 15
+    },
+    {
+     "x": 20.5,
+     "y": 13
+    }
+   ]
+  },
+  {
+   "t": "pass",
+   "c": "#111111",
+   "pts": [
+    {
+     "x": 42,
+     "y": 24
+    },
+    {
+     "x": 23,
+     "y": 33.5
+    }
+   ]
+  },
+  {
+   "t": "pass",
+   "c": "#111111",
+   "pts": [
+    {
+     "x": 42,
+     "y": 20
+    },
+    {
+     "x": 23,
+     "y": 10.5
+    }
+   ]
+  },
+  {
+   "t": "shot",
+   "c": "#111111",
+   "pts": [
+    {
+     "x": 19.5,
+     "y": 30
+    },
+    {
+     "x": 15,
+     "y": 24.8
+    }
+   ]
+  },
+  {
+   "t": "shot",
+   "c": "#111111",
+   "pts": [
+    {
+     "x": 19.5,
+     "y": 14
+    },
+    {
+     "x": 15,
+     "y": 19.2
+    }
+   ]
+  }
+ ],
+ "units": "feet: x from end boards (0) to far end boards (200); y from centre (-42.5 to 42.5)"
+}

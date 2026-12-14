@@ -1,0 +1,206 @@
+{
+ "app": "RinkBoard",
+ "version": 1,
+ "name": "Wall Retrieval Attack",
+ "rink": "quarter",
+ "notes": "The coach chips a puck off the wall. F1 picks it up, takes it deep into the corner, cuts back up the boards and passes back to the coach.\nF1 then heads to the net, gets a return pass from the coach and shoots on goal.",
+ "objs": [
+  {
+   "t": "net",
+   "x": 11,
+   "y": 7,
+   "dir": "right"
+  },
+  {
+   "t": "goalie",
+   "x": 13.6,
+   "y": 7,
+   "c": "#111111"
+  },
+  {
+   "t": "player",
+   "x": 72,
+   "y": 3,
+   "label": "F1",
+   "c": "#f47c20"
+  },
+  {
+   "t": "player",
+   "x": 72,
+   "y": 7.5,
+   "label": "F",
+   "c": "#f47c20"
+  },
+  {
+   "t": "player",
+   "x": 72,
+   "y": 12,
+   "label": "F",
+   "c": "#f47c20"
+  },
+  {
+   "t": "player",
+   "x": 72,
+   "y": 16.5,
+   "label": "F",
+   "c": "#f47c20"
+  },
+  {
+   "t": "coach",
+   "x": 65,
+   "y": 15
+  },
+  {
+   "t": "pucks",
+   "x": 62,
+   "y": 12
+  },
+  {
+   "t": "bumper",
+   "x": 25,
+   "y": 21,
+   "a": 45
+  },
+  {
+   "t": "skate",
+   "c": "#f47c20",
+   "pts": [
+    {
+     "x": 70,
+     "y": 18.5
+    },
+    {
+     "x": 68,
+     "y": 30
+    },
+    {
+     "x": 64,
+     "y": 38.5
+    }
+   ]
+  },
+  {
+   "t": "pass",
+   "c": "#111111",
+   "pts": [
+    {
+     "x": 64,
+     "y": 17.5
+    },
+    {
+     "x": 61,
+     "y": 37.5
+    }
+   ]
+  },
+  {
+   "t": "carry",
+   "c": "#f47c20",
+   "pts": [
+    {
+     "x": 60,
+     "y": 39.5
+    },
+    {
+     "x": 42,
+     "y": 40
+    },
+    {
+     "x": 24,
+     "y": 38
+    },
+    {
+     "x": 13,
+     "y": 30
+    },
+    {
+     "x": 16,
+     "y": 24
+    },
+    {
+     "x": 26,
+     "y": 29
+    },
+    {
+     "x": 31,
+     "y": 33
+    }
+   ]
+  },
+  {
+   "t": "pass",
+   "c": "#f47c20",
+   "pts": [
+    {
+     "x": 32,
+     "y": 33
+    },
+    {
+     "x": 62,
+     "y": 17.5
+    }
+   ]
+  },
+  {
+   "t": "skate",
+   "c": "#f47c20",
+   "pts": [
+    {
+     "x": 33,
+     "y": 35
+    },
+    {
+     "x": 40,
+     "y": 27
+    },
+    {
+     "x": 41,
+     "y": 19
+    }
+   ]
+  },
+  {
+   "t": "pass",
+   "c": "#111111",
+   "pts": [
+    {
+     "x": 62,
+     "y": 13.5
+    },
+    {
+     "x": 45,
+     "y": 15
+    }
+   ]
+  },
+  {
+   "t": "carry",
+   "c": "#f47c20",
+   "pts": [
+    {
+     "x": 42,
+     "y": 15
+    },
+    {
+     "x": 34,
+     "y": 11
+    }
+   ]
+  },
+  {
+   "t": "shot",
+   "c": "#f47c20",
+   "pts": [
+    {
+     "x": 32,
+     "y": 10.5
+    },
+    {
+     "x": 16,
+     "y": 7.5
+    }
+   ]
+  }
+ ],
+ "units": "feet: x from end boards (0) to far end boards (200); y from centre (-42.5 to 42.5)"
+}

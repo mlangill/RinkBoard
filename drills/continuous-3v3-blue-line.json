@@ -1,0 +1,172 @@
+{
+ "app": "RinkBoard",
+ "version": 1,
+ "name": "Continuous 3 vs 3 from the Blue Line",
+ "rink": "zone",
+ "notes": "Three attackers (black) play 3 vs 3 in the zone against three defenders (X). The next groups wait in pairs along the blue line.\nThe attackers try to score. When the defenders win the puck they have to move it out to the next group waiting at the blue line, who jump in as the new attackers, and play continues. The coach adds a new puck when one leaves the zone.",
+ "objs": [
+  {
+   "t": "net",
+   "x": 11,
+   "y": 0,
+   "dir": "right"
+  },
+  {
+   "t": "goalie",
+   "x": 13.6,
+   "y": 0,
+   "c": "#111111"
+  },
+  {
+   "t": "player",
+   "x": 80.5,
+   "y": 24.4,
+   "label": "",
+   "c": "#111111"
+  },
+  {
+   "t": "player",
+   "x": 74,
+   "y": 24.4,
+   "label": "X",
+   "c": "#7b3fa0"
+  },
+  {
+   "t": "player",
+   "x": 80.5,
+   "y": 0.3,
+   "label": "",
+   "c": "#111111"
+  },
+  {
+   "t": "player",
+   "x": 74,
+   "y": 0.3,
+   "label": "X",
+   "c": "#7b3fa0"
+  },
+  {
+   "t": "player",
+   "x": 80.5,
+   "y": -24.4,
+   "label": "",
+   "c": "#111111"
+  },
+  {
+   "t": "player",
+   "x": 74,
+   "y": -24.4,
+   "label": "X",
+   "c": "#7b3fa0"
+  },
+  {
+   "t": "player",
+   "x": 41.4,
+   "y": 21.2,
+   "label": "",
+   "c": "#111111"
+  },
+  {
+   "t": "player",
+   "x": 27.4,
+   "y": 19.5,
+   "label": "X",
+   "c": "#7b3fa0"
+  },
+  {
+   "t": "player",
+   "x": 35.2,
+   "y": 3.3,
+   "label": "X",
+   "c": "#7b3fa0"
+  },
+  {
+   "t": "player",
+   "x": 51.8,
+   "y": 0,
+   "label": "",
+   "c": "#111111"
+  },
+  {
+   "t": "player",
+   "x": 40.4,
+   "y": -17.9,
+   "label": "",
+   "c": "#111111"
+  },
+  {
+   "t": "player",
+   "x": 26.4,
+   "y": -16.6,
+   "label": "X",
+   "c": "#7b3fa0"
+  },
+  {
+   "t": "coach",
+   "x": 76,
+   "y": -39
+  },
+  {
+   "t": "pucks",
+   "x": 72,
+   "y": -40
+  },
+  {
+   "t": "skate",
+   "c": "#7b3fa0",
+   "pts": [
+    {
+     "x": 28.5,
+     "y": 17.5
+    },
+    {
+     "x": 35,
+     "y": 13
+    }
+   ]
+  },
+  {
+   "t": "skate",
+   "c": "#7b3fa0",
+   "pts": [
+    {
+     "x": 35.5,
+     "y": 1
+    },
+    {
+     "x": 38.5,
+     "y": -4.5
+    }
+   ]
+  },
+  {
+   "t": "pass",
+   "c": "#111111",
+   "pts": [
+    {
+     "x": 51,
+     "y": -2.5
+    },
+    {
+     "x": 42.5,
+     "y": -15.5
+    }
+   ]
+  },
+  {
+   "t": "shot",
+   "c": "#111111",
+   "pts": [
+    {
+     "x": 38,
+     "y": -17
+    },
+    {
+     "x": 16.5,
+     "y": -2
+    }
+   ]
+  }
+ ],
+ "units": "feet: x from end boards (0) to far end boards (200); y from centre (-42.5 to 42.5)"
+}
