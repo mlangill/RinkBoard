@@ -282,7 +282,7 @@ function drawThing(c,k,b,o){
     case 'bumper':rotated(()=>{c.beginPath();if(c.roundRect)c.roundRect(-3.5,-.8,7,1.6,.8);else c.rect(-3.5,-.8,7,1.6);c.fillStyle='#2a59a8';c.fill();});break;
     case 'dangler':rotated(()=>{c.strokeStyle=c.fillStyle=o.c||'#111';c.lineWidth=.3;c.beginPath();c.moveTo(-2.4,0);c.lineTo(2.4,0);c.stroke();for(const x of[-2.4,2.4]){c.beginPath();c.arc(x,0,.6,0,7);c.fill();}});break;
     case 'stick':rotated(()=>{c.fillStyle='#111';c.fillRect(-2.8,-.35,5.6,.7);});break;
-    case 'pivot':{c.save();c.translate(p[0],p[1]);c.strokeStyle=o.c||'#111';c.fillStyle=o.c||'#111';c.lineWidth=.35*k;c.beginPath();c.arc(0,0,1.5*k,Math.PI*.15,Math.PI*1.75);c.stroke();
+    case 'pivot':{c.save();c.translate(p[0],p[1]);c.rotate(-(o.a||0)*Math.PI/180);c.strokeStyle=o.c||'#111';c.fillStyle=o.c||'#111';c.lineWidth=.35*k;c.beginPath();c.arc(0,0,1.5*k,Math.PI*.15,Math.PI*1.75);c.stroke();
       const ax=1.5*k*Math.cos(Math.PI*1.75),ay=1.5*k*Math.sin(Math.PI*1.75);c.beginPath();c.moveTo(ax+.9*k,ay+.2*k);c.lineTo(ax-.2*k,ay-.9*k);c.lineTo(ax-.3*k,ay+.6*k);c.closePath();c.fill();c.restore();break;}
     case 'net':{const rot=(NETDEG[o.dir]??0)*Math.PI/180;
       const np=()=>{c.beginPath();c.moveTo(0,-3);c.lineTo(-0.8,-3);c.bezierCurveTo(-2.2,-3.1,-3.4,-2.7,-3.4,-1.6);c.bezierCurveTo(-3.4,-0.65,-3.15,-0.3,-3.0,0);c.bezierCurveTo(-3.15,0.3,-3.4,0.65,-3.4,1.6);c.bezierCurveTo(-3.4,2.7,-2.2,3.1,-0.8,3);c.lineTo(0,3);c.closePath();};
@@ -325,8 +325,8 @@ function renderOpts(){
   }else if(tool==='text'){
     lab('Text');const i=document.createElement('input');i.id='label';i.style.width='170px';i.value=txt;i.maxLength=40;i.oninput=()=>{txt=i.value;};o.appendChild(i);
   }else if(tool==='net'){lab('Net opens');choice(o,[['right','→','Opens right'],['ur','↗','Opens up-right'],['up','↑','Opens up'],['ul','↖','Opens up-left'],['left','←','Opens left'],['dl','↙','Opens down-left'],['down','↓','Opens down'],['dr','↘','Opens down-right']],netDir,v=>netDir=v);lab('Tap a net to turn it');}
-  else if(tool==='bumper'||tool==='dangler'||tool==='stick'){lab('Angle');choice(o,[[0,'—','Flat'],[90,'|','Upright'],[45,'/','Tilted right'],[135,'\\','Tilted left']],angle,v=>angle=v);}
-  else lab(tool==='move'?'Drag a line or item':tool==='erase'?'Tap a line or item to remove it':tool==='pivot'?'Tap where the player pivots':LINES.some(l=>l[0]===tool)?'Drag on the rink to draw':'Tap the rink to place');
+  else if(tool==='bumper'||tool==='dangler'||tool==='stick'){lab('Angle');choice(o,[[0,'—','Flat'],[90,'|','Upright'],[45,'/','Tilted right'],[135,'\\','Tilted left']],angle,v=>angle=v);lab('Tap a placed one to turn it');}
+  else lab(tool==='move'?'Drag a line or item':tool==='erase'?'Tap a line or item to remove it':tool==='pivot'?'Tap where the player pivots. Tap a placed one to turn it':LINES.some(l=>l[0]===tool)?'Drag on the rink to draw':'Tap the rink to place');
 }
 
 /* ============ canvas ============ */
@@ -355,7 +355,7 @@ cv.addEventListener('pointerdown',e=>{
   if(isLine(tool))cur={t:tool,c:color,pts:[w]};
   else if(tool==='move'){const i=hit(w);if(i!==null){push();drag={i,last:w};}}
   else if(tool==='erase'){const i=hit(w);if(i!==null){push();S.objs.splice(i,1);draw();persist();}}
-  else if(tool==='net'&&(()=>{const i=hit(w);return i!==null&&S.objs[i].t==='net';})()){push();const n=S.objs[hit(w)];n.dir=NETORDER[(NETORDER.indexOf(n.dir||'right')+1)%8];draw();persist();}
+  else if(['net','bumper','dangler','pivot'].includes(tool)&&(()=>{const i=hit(w);return i!==null&&S.objs[i].t===tool;})()){push();const n=S.objs[hit(w)];if(tool==='net')n.dir=NETORDER[(NETORDER.indexOf(n.dir||'right')+1)%8];else n.a=((n.a||0)+(tool==='pivot'?-45:45)+360)%360;draw();persist();}
   else{push();const o={t:tool,x:+w.x.toFixed(1),y:+w.y.toFixed(1)};
     if(tool==='player'){o.c=color;o.label=label;}
     if(tool==='goalie')o.c='#111';
