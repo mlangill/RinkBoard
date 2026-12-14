@@ -1,7 +1,7 @@
 {
  "app": "RinkBoard",
  "version": 1,
- "name": "Six-Cone Skating Series",
+ "name": "The 6 Cone Series",
  "rink": "zone",
  "notes": "Two columns of cones running up the zone, with lines starting from the boards on each side. Players work through a series of patterns, one at a time:\n1) hard direction changes, 2) a hard direction change into a tight turn, 3) figure-8 tight turns, 4) a slide-out into a shuffle, 5) a slide-out into a deceptive shuffle.\nRun it with three lines and keep it near the blue line so a coach can work with the goalie at the same time.",
  "objs": [

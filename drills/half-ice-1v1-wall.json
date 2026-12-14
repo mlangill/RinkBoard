@@ -1,7 +1,7 @@
 {
  "app": "RinkBoard",
  "version": 1,
- "name": "Half Ice 1 vs 1 off the Wall",
+ "name": "Eagles Half Ice 1 on 1",
  "rink": "zone",
  "notes": "F1 skates up the wall from the corner. D1 carries a puck behind the net and up the same side, then passes to F1 in the neutral zone.\nF1 curls around the cone and attacks 1 vs 1 against D1, who has skated up and pivots to defend. Next pair goes when the play ends.",
  "objs": [

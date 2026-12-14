@@ -1,7 +1,7 @@
 {
  "app": "RinkBoard",
  "version": 1,
- "name": "Pre-Game Warm-Up",
+ "name": "Warm-up (Pre-game Drill)",
  "rink": "zone",
  "notes": "Two lines at the blue line on opposite sides, with pucks. F2 skates to the middle of the ice and gets a pass from F1. F2 skates in, shoots on goal and goes to the end of the opposite line. Then F1 skates to the middle and gets a pass from the next player in the other line. Keep it going.",
  "objs": [

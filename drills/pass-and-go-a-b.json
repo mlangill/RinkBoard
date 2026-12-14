@@ -1,7 +1,7 @@
 {
  "app": "RinkBoard",
  "version": 1,
- "name": "Pass and Go (Drill A and B)",
+ "name": "Pass and Go (Drill A & B)",
  "rink": "quarter",
  "notes": "Drill A: F1 starts with a puck, skates up ice and passes to the coach. The coach returns the pass and F1 carries around the cones and shoots on net.\nDrill B: F1 passes to the coach, then pivots to skate backward around the cones. The coach passes back, F1 transitions to forward skating and takes a shot on goal.",
  "objs": [

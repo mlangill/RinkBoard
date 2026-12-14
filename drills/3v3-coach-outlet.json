@@ -1,7 +1,7 @@
 {
  "app": "RinkBoard",
  "version": 1,
- "name": "3 vs 3 with Coach Outlet",
+ "name": "3v3 with Coach Outlet Pass",
  "rink": "zone",
  "notes": "Two nets in the zone, one flipped facing the other. The coach dumps a puck into the corner to start.\nWhichever team gets the puck and passes to a coach is on offense and can shoot on either net. The coach always passes back to the team that passed to them. If the defending team wins the puck, they must pass to a coach before they can attack.",
  "objs": [

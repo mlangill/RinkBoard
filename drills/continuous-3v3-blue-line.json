@@ -1,7 +1,7 @@
 {
  "app": "RinkBoard",
  "version": 1,
- "name": "Continuous 3 vs 3 from the Blue Line",
+ "name": "Oreo",
  "rink": "zone",
  "notes": "Three attackers (black) play 3 vs 3 in the zone against three defenders (X). The next groups wait in pairs along the blue line.\nThe attackers try to score. When the defenders win the puck they have to move it out to the next group waiting at the blue line, who jump in as the new attackers, and play continues. The coach adds a new puck when one leaves the zone.",
  "objs": [

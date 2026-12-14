@@ -45,7 +45,7 @@
   },
   {
    "file": "drills/2v1-puck-race.json",
-   "name": "2 vs 1 Puck Race",
+   "name": "2v1 Puck Race",
    "rink": "quarter",
    "tags": [
     "2 on 1",
@@ -75,7 +75,7 @@
   },
   {
    "file": "drills/decision-time-2v1.json",
-   "name": "Decision Time 2 vs 1",
+   "name": "Decision Time 2 v 1",
    "rink": "quarter",
    "tags": [
     "2 on 1",
@@ -85,7 +85,7 @@
   },
   {
    "file": "drills/behind-the-net-2v2-3v3.json",
-   "name": "Behind the Net 2 vs 2 / 3 vs 3",
+   "name": "2v2 or 3v3",
    "rink": "zone",
    "tags": [
     "small game",
@@ -95,7 +95,7 @@
   },
   {
    "file": "drills/pass-chip-1v1.json",
-   "name": "Pass, Chip and 1 vs 1",
+   "name": "Pass, Chip & 1v1",
    "rink": "quarter",
    "tags": [
     "1 on 1",
@@ -105,7 +105,7 @@
   },
   {
    "file": "drills/3v3-coach-outlet.json",
-   "name": "3 vs 3 with Coach Outlet",
+   "name": "3v3 with Coach Outlet Pass",
    "rink": "zone",
    "tags": [
     "small game",
@@ -115,7 +115,7 @@
   },
   {
    "file": "drills/pre-game-warm-up.json",
-   "name": "Pre-Game Warm-Up",
+   "name": "Warm-up (Pre-game Drill)",
    "rink": "zone",
    "tags": [
     "warm-up",
@@ -125,7 +125,7 @@
   },
   {
    "file": "drills/pushing-the-puck.json",
-   "name": "Pushing the Puck / Backwards with the Puck",
+   "name": "Pushing the Puck / Backwards Skating with the Puck",
    "rink": "zone",
    "tags": [
     "skating",
@@ -135,7 +135,7 @@
   },
   {
    "file": "drills/pass-and-go-a-b.json",
-   "name": "Pass and Go (Drill A and B)",
+   "name": "Pass and Go (Drill A & B)",
    "rink": "quarter",
    "tags": [
     "passing",
@@ -165,7 +165,7 @@
   },
   {
    "file": "drills/2-1-2-ozone-forecheck.json",
-   "name": "2-1-2 Offensive Zone Forecheck",
+   "name": "2-1-2 Ozone Drill",
    "rink": "zone",
    "tags": [
     "forecheck",
@@ -175,7 +175,7 @@
   },
   {
    "file": "drills/3-shots-3-ways.json",
-   "name": "3 Shots 3 Ways",
+   "name": "3-Shots 3 Ways",
    "rink": "quarter",
    "tags": [
     "shooting",
@@ -184,7 +184,7 @@
   },
   {
    "file": "drills/half-ice-shooting-d-feed.json",
-   "name": "Half Ice Shooting with D Feed",
+   "name": "Tigers Half Ice Shooting Drill",
    "rink": "zone",
    "tags": [
     "shooting",
@@ -194,7 +194,7 @@
   },
   {
    "file": "drills/half-ice-1v1-wall.json",
-   "name": "Half Ice 1 vs 1 off the Wall",
+   "name": "Eagles Half Ice 1 on 1",
    "rink": "zone",
    "tags": [
     "1 on 1",
@@ -214,7 +214,7 @@
   },
   {
    "file": "drills/continuous-3v3-blue-line.json",
-   "name": "Continuous 3 vs 3 from the Blue Line",
+   "name": "Oreo",
    "rink": "zone",
    "tags": [
     "small game",
@@ -224,7 +224,7 @@
   },
   {
    "file": "drills/six-cone-skating-series.json",
-   "name": "Six-Cone Skating Series",
+   "name": "The 6 Cone Series",
    "rink": "zone",
    "tags": [
     "skating",

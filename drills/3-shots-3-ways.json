@@ -1,7 +1,7 @@
 {
  "app": "RinkBoard",
  "version": 1,
- "name": "3 Shots 3 Ways",
+ "name": "3-Shots 3 Ways",
  "rink": "quarter",
  "notes": "F1 starts facing the goalie in a wide, strong stance, just in front of an overturned net or bumper. F2 slides a puck through F1's feet; F1 explodes wide, pulls it to the forehand and gets a quick shot off.\nF1 then opens up for a pass from F2 for a second quick-release shot. Finally F2 banks a third puck off the overturned net or bumper; F1 tracks the rebound, attacks the far side and finishes with a third shot.",
  "objs": [

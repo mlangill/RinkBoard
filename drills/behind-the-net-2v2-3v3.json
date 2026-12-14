@@ -1,7 +1,7 @@
 {
  "app": "RinkBoard",
  "version": 1,
- "name": "Behind the Net 2 vs 2 / 3 vs 3",
+ "name": "2v2 or 3v3",
  "rink": "zone",
  "notes": "Two nets on the goal line, one for each team. Teams line up at the faceoff dots. On the whistle, players skate behind their own net before going after a loose puck placed by the coach, then play 2 vs 2 or 3 vs 3.\nThe coach can put the puck in the middle to create a race, or closer to one team to turn it into a forecheck for the other side.",
  "objs": [

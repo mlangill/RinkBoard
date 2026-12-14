@@ -1,7 +1,7 @@
 {
  "app": "RinkBoard",
  "version": 1,
- "name": "Pushing the Puck / Backwards with the Puck",
+ "name": "Pushing the Puck / Backwards Skating with the Puck",
  "rink": "zone",
  "notes": "Forward version: skate fast with the puck under control, first with one hand on the stick, then two. Pivot around both cones and finish with a shot on goal.\nBackward version: carry the puck skating backward with the puck off to the side, change to forward, pivot around both cones and shoot.\n(Forwards: puck out in front on the forehand or backhand. Backwards: puck off to the side, pulling it north-south.)",
  "objs": [

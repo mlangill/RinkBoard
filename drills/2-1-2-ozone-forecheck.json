@@ -1,7 +1,7 @@
 {
  "app": "RinkBoard",
  "version": 1,
- "name": "2-1-2 Offensive Zone Forecheck",
+ "name": "2-1-2 Ozone Drill",
  "rink": "zone",
  "notes": "A walkthrough of the 2-1-2 forecheck. The coach dumps a puck into the corner, where a second coach plays the opposing defenceman and pins it on the boards. F1 pressures and battles to free the puck, F2 supports and collects it, then feeds F3 in the high slot for a quick shot or a pass to D1 or D2.\nA third coach then passes a new puck to D1. D1 moves it to D2, who steps into a shot while the forwards take the net front and slot for rebounds and passing options.",
  "objs": [

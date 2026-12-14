@@ -1,7 +1,7 @@
 {
  "app": "RinkBoard",
  "version": 1,
- "name": "Pass, Chip and 1 vs 1",
+ "name": "Pass, Chip & 1v1",
  "rink": "quarter",
  "notes": "D1 carries a puck up the wall and passes to F1, who skates up the boards facing the pass. F1 chips the puck past the coach, picks it up, curls around the cone and attacks 1 vs 1 against D1.\nRun the same station on the other side and switch halfway.\n(Good pass from the D; forward on the boards facing the pass; D works the angle; forward takes it wide or inside while protecting the puck.)",
  "objs": [

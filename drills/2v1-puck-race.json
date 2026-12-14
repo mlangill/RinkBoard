@@ -1,7 +1,7 @@
 {
  "app": "RinkBoard",
  "version": 1,
- "name": "2 vs 1 Puck Race",
+ "name": "2v1 Puck Race",
  "rink": "quarter",
  "notes": "The coach places a puck near the top of the circle. On the whistle, two players (X1 and X2) race from the goal line for the loose puck.\nThe player who wins the race passes to the next player at the blue line (O). Once the pass is made, O attacks the net with the puck winner, 2 vs 1 against the player who lost the race. Play it out to the whistle.\nVariations: change how players start (on their stomach, on their back, facing the boards), move where the puck is placed, or have players circle behind the net before racing so they have to get through traffic.",
  "objs": [
