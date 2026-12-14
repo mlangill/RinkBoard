@@ -171,7 +171,7 @@ const COLORS=['#111111',ORANGE,'#3dbb4a','#2a59a8','#d8352f'];
 const H=42.5,R=28;
 const KNOWN=new Set(['skate','back','carry','pass','shot','player','goalie','coach','cone','net','puck','pucks','text','tire','bumper','stick','pivot']);
 const LINES=[['skate','Skate','M2 9 H22'],['back','Backwards','M2 9 H22'],['carry','Puck carry','M2 9 q2.5-5 5 0 t5 0 t5 0 t5 0'],['pass','Pass','M2 9 H22'],['shot','Shot','M2 7 H22 M2 11 H22']];
-const THINGS=[['player','Player'],['goalie','Goalie'],['coach','Coach'],['cone','Cone'],['net','Net'],['puck','Puck'],['pucks','Pucks'],['tire','Tire'],['bumper','Bumper'],['stick','Stick'],['pivot','Pivot'],['text','Text']];
+const THINGS=[['player','Player'],['goalie','Goalie'],['coach','Coach'],['cone','Cone'],['net','Net'],['puck','Puck'],['pucks','Pucks'],['tire','Tire'],['bumper','Bumper'],['pivot','Pivot'],['text','Text']];
 const RINKNAME={quarter:'Quarter ice',zone:'Half ice',full:'Full ice'};
 
 /* migrate any drill object (old sketcher data, or older RinkBoard versions) to the current format */
@@ -276,7 +276,7 @@ function drawThing(c,k,b,o){
     case 'stick':rotated(()=>{c.fillStyle='#111';c.fillRect(-2.8,-.35,5.6,.7);});break;
     case 'pivot':{c.save();c.translate(p[0],p[1]);c.strokeStyle=o.c||'#111';c.fillStyle=o.c||'#111';c.lineWidth=.35*k;c.beginPath();c.arc(0,0,1.5*k,Math.PI*.15,Math.PI*1.75);c.stroke();
       const ax=1.5*k*Math.cos(Math.PI*1.75),ay=1.5*k*Math.sin(Math.PI*1.75);c.beginPath();c.moveTo(ax+.9*k,ay+.2*k);c.lineTo(ax-.2*k,ay-.9*k);c.lineTo(ax-.3*k,ay+.6*k);c.closePath();c.fill();c.restore();break;}
-    case 'net':{const rot={right:0,up:-Math.PI/2,left:Math.PI,down:Math.PI/2}[o.dir||'right'];
+    case 'net':{const rot=(NETDEG[o.dir]??0)*Math.PI/180;
       const np=()=>{c.beginPath();c.moveTo(0,-3);c.lineTo(-0.8,-3);c.bezierCurveTo(-2.2,-3.1,-3.4,-2.7,-3.4,-1.6);c.bezierCurveTo(-3.4,-0.65,-3.15,-0.3,-3.0,0);c.bezierCurveTo(-3.15,0.3,-3.4,0.65,-3.4,1.6);c.bezierCurveTo(-3.4,2.7,-2.2,3.1,-0.8,3);c.lineTo(0,3);c.closePath();};
       c.save();c.translate(p[0],p[1]);c.rotate(rot);c.scale(k,k);np();c.fillStyle='#fff';c.fill();
       c.save();np();c.clip();c.strokeStyle=RED;c.lineWidth=.1;c.beginPath();for(let v=-3;v<=3;v+=.75){c.moveTo(-4,v);c.lineTo(0,v);}for(let u=0;u>=-4;u-=.75){c.moveTo(u,-3.2);c.lineTo(u,3.2);}c.stroke();c.restore();
@@ -307,6 +307,7 @@ btn($('edit'),'redo','Redo',null,()=>redo(),false);
 btn($('edit'),'clear','Clear',null,()=>{if(!S.objs.length)return;push();S.objs=[];draw();persist();},false);
 COLORS.forEach(c=>{const s=document.createElement('button');s.className='sw';s.style.background=c;s.setAttribute('aria-label','Colour '+c);s.setAttribute('aria-pressed',c===color);s.onclick=()=>{color=c;document.querySelectorAll('.sw').forEach(x=>x.setAttribute('aria-pressed',x===s));};$('swatches').appendChild(s);});
 function setTool(k){tool=k;document.querySelectorAll('#bar .tool[aria-pressed]').forEach(b=>{if(b.closest('#opts'))return;b.setAttribute('aria-pressed',b.dataset.k===k);});renderOpts();}
+const NETDEG={right:0,dr:45,down:90,dl:135,left:180,ul:225,up:270,ur:315},NETORDER=Object.keys(NETDEG);
 function choice(o,items,curVal,onPick){items.forEach(([v,t,aria])=>{const b=document.createElement('button');b.className='tool';b.textContent=t;if(aria)b.setAttribute('aria-label',aria);b.setAttribute('aria-pressed',v===curVal);b.onclick=()=>{onPick(v);o.querySelectorAll('button').forEach(x=>{if(x.dataset.grp==='c')x.setAttribute('aria-pressed',x===b);});};b.dataset.grp='c';o.appendChild(b);});}
 function renderOpts(){
   const o=$('opts');o.innerHTML='';const lab=t=>{const l=document.createElement('span');l.className='lbl';l.textContent=t;o.appendChild(l);};
@@ -315,7 +316,7 @@ function renderOpts(){
     choice(o,['F','D','F1','F2','F3','D1','D2','X','O'].map(t=>[t,t]),label,v=>{label=v;i.value=v;});
   }else if(tool==='text'){
     lab('Text');const i=document.createElement('input');i.id='label';i.style.width='170px';i.value=txt;i.maxLength=40;i.oninput=()=>{txt=i.value;};o.appendChild(i);
-  }else if(tool==='net'){lab('Net opens');choice(o,[['right','→','Opens right'],['left','←','Opens left'],['down','↓','Opens down'],['up','↑','Opens up']],netDir,v=>netDir=v);}
+  }else if(tool==='net'){lab('Net opens');choice(o,[['right','→','Opens right'],['ur','↗','Opens up-right'],['up','↑','Opens up'],['ul','↖','Opens up-left'],['left','←','Opens left'],['dl','↙','Opens down-left'],['down','↓','Opens down'],['dr','↘','Opens down-right']],netDir,v=>netDir=v);lab('Tap a net to turn it');}
   else if(tool==='bumper'||tool==='stick'){lab('Angle');choice(o,[[0,'—','Flat'],[90,'|','Upright'],[45,'/','Tilted right'],[135,'\\','Tilted left']],angle,v=>angle=v);}
   else lab(tool==='move'?'Drag a line or item':tool==='erase'?'Tap a line or item to remove it':tool==='pivot'?'Tap where the player pivots':LINES.some(l=>l[0]===tool)?'Drag on the rink to draw':'Tap the rink to place');
 }
@@ -346,6 +347,7 @@ cv.addEventListener('pointerdown',e=>{
   if(isLine(tool))cur={t:tool,c:color,pts:[w]};
   else if(tool==='move'){const i=hit(w);if(i!==null){push();drag={i,last:w};}}
   else if(tool==='erase'){const i=hit(w);if(i!==null){push();S.objs.splice(i,1);draw();persist();}}
+  else if(tool==='net'&&(()=>{const i=hit(w);return i!==null&&S.objs[i].t==='net';})()){push();const n=S.objs[hit(w)];n.dir=NETORDER[(NETORDER.indexOf(n.dir||'right')+1)%8];draw();persist();}
   else{push();const o={t:tool,x:+w.x.toFixed(1),y:+w.y.toFixed(1)};
     if(tool==='player'){o.c=color;o.label=label;}
     if(tool==='goalie')o.c='#111';
