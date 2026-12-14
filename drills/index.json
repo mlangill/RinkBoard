@@ -104,16 +104,6 @@
    ]
   },
   {
-   "file": "drills/3v3-coach-outlet.json",
-   "name": "3v3 with Coach Outlet Pass",
-   "rink": "zone",
-   "tags": [
-    "small game",
-    "3 on 3",
-    "transition"
-   ]
-  },
-  {
    "file": "drills/pre-game-warm-up.json",
    "name": "Warm-up (Pre-game Drill)",
    "rink": "zone",
