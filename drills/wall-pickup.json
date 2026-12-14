@@ -1,0 +1,142 @@
+{
+ "app": "RinkBoard",
+ "version": 1,
+ "name": "Wall Pickup",
+ "rink": "quarter",
+ "notes": "The coach rims a puck along the boards and the player picks it up off the wall. With the puck, the player drives to the middle and either shoots over the bumper or cuts around it for a shot on net.",
+ "objs": [
+  {
+   "t": "net",
+   "x": 11,
+   "y": 3,
+   "dir": "right"
+  },
+  {
+   "t": "goalie",
+   "x": 13.6,
+   "y": 3,
+   "c": "#111111"
+  },
+  {
+   "t": "player",
+   "x": 68,
+   "y": 9,
+   "label": "F",
+   "c": "#111111"
+  },
+  {
+   "t": "player",
+   "x": 68,
+   "y": 14,
+   "label": "F",
+   "c": "#111111"
+  },
+  {
+   "t": "player",
+   "x": 68,
+   "y": 19,
+   "label": "F",
+   "c": "#111111"
+  },
+  {
+   "t": "player",
+   "x": 56,
+   "y": 19,
+   "label": "F1",
+   "c": "#111111"
+  },
+  {
+   "t": "coach",
+   "x": 6,
+   "y": 30
+  },
+  {
+   "t": "pucks",
+   "x": 5,
+   "y": 25
+  },
+  {
+   "t": "bumper",
+   "x": 27.5,
+   "y": 20.5,
+   "a": 90
+  },
+  {
+   "t": "puck",
+   "x": 47,
+   "y": 40.5
+  },
+  {
+   "t": "pass",
+   "c": "#111111",
+   "pts": [
+    {
+     "x": 6.5,
+     "y": 34
+    },
+    {
+     "x": 17,
+     "y": 40.5
+    },
+    {
+     "x": 44,
+     "y": 41
+    }
+   ]
+  },
+  {
+   "t": "skate",
+   "c": "#111111",
+   "pts": [
+    {
+     "x": 56,
+     "y": 22
+    },
+    {
+     "x": 58.5,
+     "y": 31
+    },
+    {
+     "x": 50,
+     "y": 39
+    }
+   ]
+  },
+  {
+   "t": "carry",
+   "c": "#111111",
+   "pts": [
+    {
+     "x": 49,
+     "y": 39
+    },
+    {
+     "x": 44.5,
+     "y": 36
+    },
+    {
+     "x": 38.5,
+     "y": 30
+    },
+    {
+     "x": 34,
+     "y": 24.5
+    }
+   ]
+  },
+  {
+   "t": "shot",
+   "c": "#111111",
+   "pts": [
+    {
+     "x": 33,
+     "y": 23
+    },
+    {
+     "x": 14,
+     "y": 4
+    }
+   ]
+  }
+ ]
+}

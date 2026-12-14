@@ -1,0 +1,182 @@
+{
+ "app": "RinkBoard",
+ "version": 1,
+ "name": "1v1 x4",
+ "rink": "zone",
+ "notes": "One D runs four reps in a row from the net front. Each rep starts with a coach pass: first to F1 in one corner, then F2 in the other corner, then F3 wide at the blue line. The D closes on each one and plays it 1 vs 1, taking away time and space. The coach can give a clean pass or a bad one, so the D has to read it and close the gap to match.\nOn the 4th pass, the coach hits D2 at the point for a shot and the D boxes out at the net (3 vs 1).",
+ "objs": [
+  {
+   "t": "net",
+   "x": 11,
+   "y": 0,
+   "dir": "right"
+  },
+  {
+   "t": "goalie",
+   "x": 13.6,
+   "y": 0,
+   "c": "#111111"
+  },
+  {
+   "t": "player",
+   "x": 6,
+   "y": -38,
+   "label": "F1",
+   "c": "#2a59a8"
+  },
+  {
+   "t": "player",
+   "x": 6.5,
+   "y": 38,
+   "label": "F2",
+   "c": "#2a59a8"
+  },
+  {
+   "t": "player",
+   "x": 66.7,
+   "y": 38,
+   "label": "F3",
+   "c": "#2a59a8"
+  },
+  {
+   "t": "coach",
+   "x": 66,
+   "y": -40
+  },
+  {
+   "t": "pucks",
+   "x": 70,
+   "y": -37
+  },
+  {
+   "t": "player",
+   "x": 70,
+   "y": 1.4,
+   "label": "D2",
+   "c": "#111111"
+  },
+  {
+   "t": "player",
+   "x": 27.4,
+   "y": -1,
+   "label": "D",
+   "c": "#111111"
+  },
+  {
+   "t": "pass",
+   "c": "#111111",
+   "pts": [
+    {
+     "x": 63,
+     "y": -40
+    },
+    {
+     "x": 9,
+     "y": -38
+    }
+   ]
+  },
+  {
+   "t": "pass",
+   "c": "#111111",
+   "pts": [
+    {
+     "x": 62,
+     "y": -37
+    },
+    {
+     "x": 9,
+     "y": 36
+    }
+   ]
+  },
+  {
+   "t": "pass",
+   "c": "#111111",
+   "pts": [
+    {
+     "x": 66,
+     "y": -36.5
+    },
+    {
+     "x": 66.5,
+     "y": 35.5
+    }
+   ]
+  },
+  {
+   "t": "pass",
+   "c": "#111111",
+   "pts": [
+    {
+     "x": 68,
+     "y": -36
+    },
+    {
+     "x": 70,
+     "y": -1.5
+    }
+   ]
+  },
+  {
+   "t": "skate",
+   "c": "#111111",
+   "pts": [
+    {
+     "x": 27,
+     "y": -3.8
+    },
+    {
+     "x": 21.3,
+     "y": -30
+    }
+   ]
+  },
+  {
+   "t": "skate",
+   "c": "#111111",
+   "pts": [
+    {
+     "x": 27,
+     "y": 2.4
+    },
+    {
+     "x": 25.4,
+     "y": 35
+    }
+   ]
+  },
+  {
+   "t": "skate",
+   "c": "#111111",
+   "pts": [
+    {
+     "x": 30,
+     "y": -3.4
+    },
+    {
+     "x": 53.9,
+     "y": -2.7
+    },
+    {
+     "x": 57.3,
+     "y": 11
+    }
+   ]
+  },
+  {
+   "t": "shot",
+   "c": "#111111",
+   "pts": [
+    {
+     "x": 66,
+     "y": 1.4
+    },
+    {
+     "x": 15,
+     "y": 0.5
+    }
+   ]
+  }
+ ]
+}

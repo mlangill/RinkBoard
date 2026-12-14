@@ -1,0 +1,204 @@
+{
+ "app": "RinkBoard",
+ "version": 1,
+ "name": "Hinge with Regroup Passing",
+ "rink": "full",
+ "notes": "Forwards start in pairs along the boards near the red line with pucks, and two D wait in the far neutral zone. The forward passes to D1, then both forwards swing back through the neutral zone, curling at different depths.\nD1 takes a step and passes D-to-D. D2 hinges back with the puck and hits one of the forwards with a regroup pass, and the pair attacks the net. Alternate sides with the next pair (F3/F4).",
+ "objs": [
+  {
+   "t": "net",
+   "x": 11,
+   "y": 0,
+   "dir": "right"
+  },
+  {
+   "t": "goalie",
+   "x": 13.6,
+   "y": 0,
+   "c": "#111111"
+  },
+  {
+   "t": "net",
+   "x": 189,
+   "y": 0,
+   "dir": "left"
+  },
+  {
+   "t": "coach",
+   "x": 53,
+   "y": 0
+  },
+  {
+   "t": "stick",
+   "x": 60,
+   "y": 0,
+   "a": 0
+  },
+  {
+   "t": "player",
+   "x": 65,
+   "y": -40,
+   "label": "F4",
+   "c": "#f47c20"
+  },
+  {
+   "t": "player",
+   "x": 70,
+   "y": -40,
+   "label": "F3",
+   "c": "#f47c20"
+  },
+  {
+   "t": "pucks",
+   "x": 58,
+   "y": -40
+  },
+  {
+   "t": "player",
+   "x": 65,
+   "y": 40,
+   "label": "F2",
+   "c": "#3dbb4a"
+  },
+  {
+   "t": "player",
+   "x": 71,
+   "y": 40,
+   "label": "F",
+   "c": "#3dbb4a"
+  },
+  {
+   "t": "pucks",
+   "x": 58,
+   "y": 40
+  },
+  {
+   "t": "player",
+   "x": 121,
+   "y": 34,
+   "label": "D1",
+   "c": "#111111"
+  },
+  {
+   "t": "player",
+   "x": 142,
+   "y": -3,
+   "label": "D2",
+   "c": "#111111"
+  },
+  {
+   "t": "skate",
+   "c": "#3dbb4a",
+   "pts": [
+    {
+     "x": 71,
+     "y": 38
+    },
+    {
+     "x": 118,
+     "y": 34
+    },
+    {
+     "x": 124,
+     "y": 7
+    },
+    {
+     "x": 105,
+     "y": -33
+    }
+   ]
+  },
+  {
+   "t": "skate",
+   "c": "#3dbb4a",
+   "pts": [
+    {
+     "x": 66,
+     "y": 38
+    },
+    {
+     "x": 118,
+     "y": 25
+    },
+    {
+     "x": 112,
+     "y": -2.7
+    }
+   ]
+  },
+  {
+   "t": "pass",
+   "c": "#111111",
+   "pts": [
+    {
+     "x": 74,
+     "y": 41.5
+    },
+    {
+     "x": 118,
+     "y": 37
+    }
+   ]
+  },
+  {
+   "t": "carry",
+   "c": "#111111",
+   "pts": [
+    {
+     "x": 124,
+     "y": 34
+    },
+    {
+     "x": 130,
+     "y": 31
+    }
+   ]
+  },
+  {
+   "t": "pass",
+   "c": "#111111",
+   "pts": [
+    {
+     "x": 132,
+     "y": 30
+    },
+    {
+     "x": 142,
+     "y": 1
+    }
+   ]
+  },
+  {
+   "t": "carry",
+   "c": "#111111",
+   "pts": [
+    {
+     "x": 142,
+     "y": -5.5
+    },
+    {
+     "x": 142,
+     "y": -15.5
+    },
+    {
+     "x": 136,
+     "y": -19.5
+    }
+   ]
+  },
+  {
+   "t": "pass",
+   "c": "#111111",
+   "pts": [
+    {
+     "x": 133,
+     "y": -19.5
+    },
+    {
+     "x": 113,
+     "y": -4
+    }
+   ]
+  }
+ ]
+}

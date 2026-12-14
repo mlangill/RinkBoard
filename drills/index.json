@@ -305,6 +305,59 @@
     "5 on 2",
     "full ice"
    ]
+  },
+  {
+   "file": "3v3-with-bumpers.json",
+   "name": "3v3 with \u201cBumpers\u201d",
+   "rink": "zone",
+   "tags": [
+    "small game",
+    "3 on 3",
+    "passing",
+    "transition"
+   ]
+  },
+  {
+   "file": "wall-pickup.json",
+   "name": "Wall Pickup",
+   "rink": "quarter",
+   "tags": [
+    "puck retrieval",
+    "shooting",
+    "quarter ice"
+   ]
+  },
+  {
+   "file": "hinge-with-regroup-passing.json",
+   "name": "Hinge with Regroup Passing",
+   "rink": "full",
+   "tags": [
+    "regroup",
+    "passing",
+    "D",
+    "full ice"
+   ]
+  },
+  {
+   "file": "1v1-x4.json",
+   "name": "1v1 x4",
+   "rink": "zone",
+   "tags": [
+    "1 on 1",
+    "D",
+    "gap control",
+    "offensive zone"
+   ]
+  },
+  {
+   "file": "cone-carry-open-lane.json",
+   "name": "Cone Carry - Take the Open Lane",
+   "rink": "zone",
+   "tags": [
+    "puck handling",
+    "decision making",
+    "shooting"
+   ]
   }
  ]
 }

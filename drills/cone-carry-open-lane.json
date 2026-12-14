@@ -1,0 +1,163 @@
+{
+ "app": "RinkBoard",
+ "version": 1,
+ "name": "Cone Carry - Take the Open Lane",
+ "rink": "zone",
+ "notes": "Players carry the puck around the cones. As the player comes around the last cone, the coach steps in to block one of the two paths. The player reads it, takes the open lane to the net and shoots.",
+ "objs": [
+  {
+   "t": "net",
+   "x": 11,
+   "y": 0,
+   "dir": "right"
+  },
+  {
+   "t": "player",
+   "x": 78,
+   "y": -40.5,
+   "label": "",
+   "c": "#111111"
+  },
+  {
+   "t": "player",
+   "x": 82.5,
+   "y": -40.5,
+   "label": "",
+   "c": "#111111"
+  },
+  {
+   "t": "player",
+   "x": 87,
+   "y": -40.5,
+   "label": "",
+   "c": "#111111"
+  },
+  {
+   "t": "player",
+   "x": 91.5,
+   "y": -40.5,
+   "label": "",
+   "c": "#111111"
+  },
+  {
+   "t": "player",
+   "x": 96,
+   "y": -40.5,
+   "label": "",
+   "c": "#111111"
+  },
+  {
+   "t": "pucks",
+   "x": 80,
+   "y": -36
+  },
+  {
+   "t": "cone",
+   "x": 34,
+   "y": -37.7
+  },
+  {
+   "t": "cone",
+   "x": 64.6,
+   "y": -33
+  },
+  {
+   "t": "cone",
+   "x": 17.3,
+   "y": -22
+  },
+  {
+   "t": "cone",
+   "x": 31,
+   "y": -22
+  },
+  {
+   "t": "cone",
+   "x": 45,
+   "y": -22
+  },
+  {
+   "t": "coach",
+   "x": 31,
+   "y": -17
+  },
+  {
+   "t": "carry",
+   "c": "#111111",
+   "pts": [
+    {
+     "x": 74,
+     "y": -40
+    },
+    {
+     "x": 68.8,
+     "y": -34
+    },
+    {
+     "x": 64.6,
+     "y": -30.5
+    },
+    {
+     "x": 57,
+     "y": -35
+    },
+    {
+     "x": 36,
+     "y": -40.5
+    },
+    {
+     "x": 31.5,
+     "y": -37.5
+    },
+    {
+     "x": 34.5,
+     "y": -34
+    },
+    {
+     "x": 33.5,
+     "y": -30.5
+    },
+    {
+     "x": 32,
+     "y": -26
+    },
+    {
+     "x": 25,
+     "y": -22
+    },
+    {
+     "x": 19,
+     "y": -12
+    }
+   ]
+  },
+  {
+   "t": "shot",
+   "c": "#111111",
+   "pts": [
+    {
+     "x": 18,
+     "y": -10
+    },
+    {
+     "x": 13.5,
+     "y": -2
+    }
+   ]
+  },
+  {
+   "t": "skate",
+   "c": "#111111",
+   "pts": [
+    {
+     "x": 33,
+     "y": -16.5
+    },
+    {
+     "x": 38,
+     "y": -19
+    }
+   ]
+  }
+ ]
+}

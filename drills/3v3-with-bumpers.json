@@ -1,0 +1,137 @@
+{
+ "app": "RinkBoard",
+ "version": 1,
+ "name": "3v3 with \u201cBumpers\u201d",
+ "rink": "zone",
+ "notes": "Two nets with goalies in one zone; one net is turned around to face the other way. Play 3 vs 3 with two coaches on the boards acting as \u201cbumpers.\u201d\nThe coach dumps in a 50/50 puck to start. The team that wins it and passes to a coach is on offence and can shoot on either net. A bumper always passes back to the team that passed to them. If the defending team takes the puck, they have to pass to a coach first before they can attack.",
+ "objs": [
+  {
+   "t": "net",
+   "x": 11,
+   "y": 0,
+   "dir": "right"
+  },
+  {
+   "t": "goalie",
+   "x": 13.6,
+   "y": 0,
+   "c": "#111111"
+  },
+  {
+   "t": "net",
+   "x": 57,
+   "y": 0,
+   "dir": "right"
+  },
+  {
+   "t": "goalie",
+   "x": 59.6,
+   "y": 0,
+   "c": "#111111"
+  },
+  {
+   "t": "coach",
+   "x": 34,
+   "y": -40
+  },
+  {
+   "t": "coach",
+   "x": 34,
+   "y": 40
+  },
+  {
+   "t": "pucks",
+   "x": 83,
+   "y": 2
+  },
+  {
+   "t": "player",
+   "x": 90,
+   "y": -30,
+   "label": "",
+   "c": "#d8352f"
+  },
+  {
+   "t": "player",
+   "x": 90,
+   "y": -22,
+   "label": "",
+   "c": "#d8352f"
+  },
+  {
+   "t": "player",
+   "x": 90,
+   "y": -14,
+   "label": "",
+   "c": "#d8352f"
+  },
+  {
+   "t": "player",
+   "x": 90,
+   "y": 13,
+   "label": "",
+   "c": "#2a59a8"
+  },
+  {
+   "t": "player",
+   "x": 90,
+   "y": 21,
+   "label": "",
+   "c": "#2a59a8"
+  },
+  {
+   "t": "player",
+   "x": 90,
+   "y": 29,
+   "label": "",
+   "c": "#2a59a8"
+  },
+  {
+   "t": "player",
+   "x": 27,
+   "y": -10,
+   "label": "",
+   "c": "#d8352f"
+  },
+  {
+   "t": "player",
+   "x": 56,
+   "y": 25,
+   "label": "",
+   "c": "#d8352f"
+  },
+  {
+   "t": "player",
+   "x": 8.6,
+   "y": 21,
+   "label": "",
+   "c": "#d8352f"
+  },
+  {
+   "t": "puck",
+   "x": 12.5,
+   "y": 25
+  },
+  {
+   "t": "player",
+   "x": 30,
+   "y": 0.5,
+   "label": "",
+   "c": "#2a59a8"
+  },
+  {
+   "t": "player",
+   "x": 43,
+   "y": 11,
+   "label": "",
+   "c": "#2a59a8"
+  },
+  {
+   "t": "player",
+   "x": 18.5,
+   "y": 18.5,
+   "label": "",
+   "c": "#2a59a8"
+  }
+ ]
+}
