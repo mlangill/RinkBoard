@@ -170,7 +170,7 @@ const RED='#d8352f',BLUE='#2a59a8',CREASE='#bfe0f5',ORANGE='#f47c20';
 const COLORS=['#111111',ORANGE,'#3dbb4a','#2a59a8','#d8352f'];
 const H=42.5,R=28;
 const KNOWN=new Set(['skate','back','carry','pass','shot','player','goalie','coach','cone','net','puck','pucks','text','tire','bumper','stick','pivot']);
-const LINES=[['skate','Skate','M2 9 H22'],['back','Backwards','M2 9 a2.4 2.4 0 0 1 4.8 0 m1 0 a2.4 2.4 0 0 0 4.8 0 m1 0 a2.4 2.4 0 0 1 4.8 0'],['carry','Puck carry','M2 9 q2.5-5 5 0 t5 0 t5 0 t5 0'],['pass','Pass','M2 9 H22'],['shot','Shot','M2 7 H22 M2 11 H22']];
+const LINES=[['skate','Skate','M2 9 H22'],['back','Backwards','M3 9 a2.5 2.5 0 0 1 5 0 m-2.5 0 a2.5 2.5 0 0 0 5 0 m-2.5 0 a2.5 2.5 0 0 1 5 0 m-2.5 0 a2.5 2.5 0 0 0 5 0 m-2.5 0 a2.5 2.5 0 0 1 5 0'],['carry','Puck carry','M2 9 q2.5-5 5 0 t5 0 t5 0 t5 0'],['pass','Pass','M2 9 H22'],['shot','Shot','M2 7 H22 M2 11 H22']];
 const THINGS=[['player','Player'],['goalie','Goalie'],['coach','Coach'],['cone','Cone'],['net','Net'],['puck','Puck'],['pucks','Pucks'],['tire','Tire'],['bumper','Bumper'],['pivot','Pivot'],['text','Text']];
 const RINKNAME={quarter:'Quarter ice',zone:'Half ice',full:'Full ice'};
 
@@ -255,8 +255,8 @@ function drawStroke(c,k,b,o){
   if(o.t==='carry'){let L=0;const off=body.map((p,i)=>{if(i)L+=Math.hypot(p.x-body[i-1].x,p.y-body[i-1].y);const a=.75*Math.sin(L*1.7);return{x:normals[i].x*a,y:normals[i].y*a};});path(body,off);path(pts.slice(body.length-1));}
   else if(o.t==='shot'){const o1=pts.map((p,i)=>({x:normals[i].x*.5,y:normals[i].y*.5})),o2=o1.map(v=>({x:-v.x,y:-v.y}));c.lineWidth=.3*k;path(body,o1);path(body,o2);}
   else if(o.t==='back'){const cum=[0];for(let i=1;i<body.length;i++)cum.push(cum[i-1]+Math.hypot(body[i].x-body[i-1].x,body[i].y-body[i-1].y));
-    const tot=cum[cum.length-1],S=3,gap=.55,r=1.2,n=Math.max(1,Math.round(tot/S)),seg=tot/n;
-    for(let j=0;j<n;j++){const a0=j*seg+gap/2,a1=(j+1)*seg-gap/2,arr=[],off=[];
+    const tot=cum[cum.length-1],W0=3.2,n=Math.max(1,Math.round(2*tot/W0-1)),W=2*tot/(n+1),r=W*.45;
+    for(let j=0;j<n;j++){const a0=j*W/2,a1=a0+W,arr=[],off=[];
       for(let i=0;i<body.length;i++){if(cum[i]<a0||cum[i]>a1)continue;const t=(cum[i]-a0)/(a1-a0),h=(j%2?-1:1)*r*Math.sqrt(Math.max(0,1-(2*t-1)**2));arr.push(body[i]);off.push({x:-normals[i].x*h,y:-normals[i].y*h});}
       if(arr.length>1)path(arr,off);}
     path(pts.slice(body.length-1));}
