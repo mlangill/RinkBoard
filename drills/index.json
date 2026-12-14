@@ -233,7 +233,7 @@
    ]
   },
   {
-   "file": "1v1-full-ice-double-shot.json",
+   "file": "drills/1v1-full-ice-double-shot.json",
    "name": "1v1 Full Ice - Double Shot",
    "rink": "full",
    "tags": [
@@ -244,7 +244,7 @@
    ]
   },
   {
-   "file": "low-and-slow.json",
+   "file": "drills/low-and-slow.json",
    "name": "Low and Slow",
    "rink": "full",
    "tags": [
@@ -254,7 +254,7 @@
    ]
   },
   {
-   "file": "wide-drive-warm-up.json",
+   "file": "drills/wide-drive-warm-up.json",
    "name": "Wide Drive Warm Up",
    "rink": "full",
    "tags": [
@@ -265,7 +265,7 @@
    ]
   },
   {
-   "file": "2-on-2-x-2.json",
+   "file": "drills/2-on-2-x-2.json",
    "name": "2 On 2 X 2",
    "rink": "full",
    "tags": [
@@ -276,7 +276,7 @@
    ]
   },
   {
-   "file": "belfry-outside-in-shooting.json",
+   "file": "drills/belfry-outside-in-shooting.json",
    "name": "Belfry - Outside In Shooting",
    "rink": "zone",
    "tags": [
@@ -286,7 +286,7 @@
    ]
   },
   {
-   "file": "gretzky-coffey-game.json",
+   "file": "drills/gretzky-coffey-game.json",
    "name": "Gretzky Coffey Game",
    "rink": "zone",
    "tags": [
@@ -296,7 +296,7 @@
    ]
   },
   {
-   "file": "controlled-breakout-nz-regroup.json",
+   "file": "drills/controlled-breakout-nz-regroup.json",
    "name": "Controlled Breakout And NZ Re-Group",
    "rink": "full",
    "tags": [
@@ -307,7 +307,7 @@
    ]
   },
   {
-   "file": "3v3-with-bumpers.json",
+   "file": "drills/3v3-with-bumpers.json",
    "name": "3v3 with \u201cBumpers\u201d",
    "rink": "zone",
    "tags": [
@@ -318,7 +318,7 @@
    ]
   },
   {
-   "file": "wall-pickup.json",
+   "file": "drills/wall-pickup.json",
    "name": "Wall Pickup",
    "rink": "quarter",
    "tags": [
@@ -328,7 +328,7 @@
    ]
   },
   {
-   "file": "hinge-with-regroup-passing.json",
+   "file": "drills/hinge-with-regroup-passing.json",
    "name": "Hinge with Regroup Passing",
    "rink": "full",
    "tags": [
@@ -339,7 +339,7 @@
    ]
   },
   {
-   "file": "1v1-x4.json",
+   "file": "drills/1v1-x4.json",
    "name": "1v1 x4",
    "rink": "zone",
    "tags": [
@@ -350,7 +350,7 @@
    ]
   },
   {
-   "file": "cone-carry-open-lane.json",
+   "file": "drills/cone-carry-open-lane.json",
    "name": "Cone Carry - Take the Open Lane",
    "rink": "zone",
    "tags": [
